@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
+    <meta name="google-site-verification" content="h4WIPsWWePtb7aScb8Q1w28pVvHPmb9f2yW5nItGx8c" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#17152b">
@@ -79,7 +80,6 @@ header{padding-left:70px}
   <a href="#generator">✨ AI Generator</a>
   <a href="#features">⭐ Features</a>
   <a href="#gallery">🖼️ Art Gallery</a>
-  <a href="#myGallery">💾 My Gallery</a>
   <a href="#library">📚 Prompt Library</a>
   <a href="#prompts">💡 Prompt Ideas</a>
   <a href="#tutorials">🎓 Tutorials</a>
@@ -124,9 +124,12 @@ header{padding-left:70px}
 <section class="panel">
   <label>आपकी बनाई हुई फोटो</label>
   <div class="preview" id="preview"><div class="empty"><div class="emoji">🖼️</div><div>आपकी AI तस्वीर यहाँ दिखाई देगी</div></div></div>
-  <div class="actions">
-    <a id="downloadLink" download="createai-image.png" style="display:none"><button class="secondary" type="button">⬇ Download Photo</button></a>
+  <div class="actions" id="imageActions" style="display:none;flex-wrap:wrap">
+    <a id="downloadLink" download="createai-image.png"><button class="secondary" type="button">⬇ Download Photo</button></a>
+    <button class="secondary" id="shareWhatsApp" type="button">🟢 WhatsApp</button>
+    <button class="secondary" id="shareInstagram" type="button">📸 Instagram</button>
   </div>
+  <div class="hint" id="shareHint" aria-live="polite">इमेज बनने के बाद आप उसे WhatsApp या Instagram पर शेयर कर सकते हैं।</div>
 </section>
 </div>
 <section class="section" id="features">
@@ -150,14 +153,6 @@ header{padding-left:70px}
     <article class="art-card"><div class="art-visual" style="background:linear-gradient(145deg,#f2c6a8,#e78d7b 50%,#6b568e)"><span>🎨</span></div><div class="art-body"><h3>Watercolor</h3><p>हल्के रंगों और कागज की बनावट वाली पेंटिंग।</p><button class="secondary use-prompt" data-prompt="सुंदर watercolor painting, हल्के पारदर्शी रंग, मुलायम brush strokes, handmade watercolor paper texture, elegant composition।">Create this style</button></div></article>
     <article class="art-card"><div class="art-visual" style="background:linear-gradient(145deg,#6ec5d7,#4e6bb0 50%,#25294f)"><span>🤖</span></div><div class="art-body"><h3>3D & Anime</h3><p>रंगीन 3D illustration और anime-inspired दृश्य।</p><button class="secondary use-prompt" data-prompt="एक आकर्षक high quality 3D animated illustration, expressive character, सुंदर cinematic lighting, detailed environment, vibrant colors।">Create this style</button></div></article>
   </div>
-</section>
-
-<section class="section" id="myGallery">
-  <h2 class="section-title">💾 My Gallery</h2>
-  <p class="section-subtitle">आपकी बनाई हुई तस्वीरें इस ब्राउज़र में अपने-आप सेव होंगी।</p>
-  <p class="hint" id="savedCount" aria-live="polite">सेव की गई तस्वीरें लोड हो रही हैं...</p>
-  <div class="gallery-grid" id="savedGallery"></div>
-  <p class="hint" id="galleryEmpty" hidden>अभी कोई तस्वीर सेव नहीं है। पहली तस्वीर बनाइए, वह यहाँ दिखाई देगी।</p>
 </section>
 
 <section class="section" id="library">
@@ -262,70 +257,59 @@ const generateButton=document.getElementById('generate');
 const statusBox=document.getElementById('status');
 const preview=document.getElementById('preview');
 const downloadLink=document.getElementById('downloadLink');
+const imageActions=document.getElementById('imageActions');
+const shareWhatsApp=document.getElementById('shareWhatsApp');
+const shareInstagram=document.getElementById('shareInstagram');
+const shareHint=document.getElementById('shareHint');
+let currentImageBlob=null;
+let currentImageFileName='createai-image.png';
 
-// IndexedDB में तस्वीरें सेव होती हैं ताकि पेज बंद करने के बाद भी वे रहें।
-const GALLERY_DB='CreateAI_Gallery';
-function openGalleryDB(){
-  return new Promise((resolve,reject)=>{
-    const request=indexedDB.open(GALLERY_DB,1);
-    request.onupgradeneeded=()=>request.result.createObjectStore('images',{keyPath:'id',autoIncrement:true});
-    request.onsuccess=()=>resolve(request.result);
-    request.onerror=()=>reject(request.error);
-  });
+async function shareGeneratedImage(platform){
+  if(!currentImageBlob){
+    downloadLink.click();
+    if(platform==='WhatsApp'){
+      const message=encodeURIComponent('यह तस्वीर मैंने CreateAI.in पर बनाई है। डाउनलोड की गई तस्वीर WhatsApp चैट में जोड़कर भेजें। https://createai.in');
+      window.open('https://wa.me/?text='+message,'_blank','noopener');
+    }else{
+      window.open('https://www.instagram.com/','_blank','noopener');
+    }
+    shareHint.textContent='तस्वीर डाउनलोड करें, फिर '+platform+' में Gallery से चुनकर शेयर करें।';
+    return;
+  }
+  const file=new File([currentImageBlob],currentImageFileName,{type:currentImageBlob.type||'image/png'});
+  if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+    try{
+      await navigator.share({
+        files:[file],
+        title:'CreateAI.in की AI तस्वीर',
+        text:'यह तस्वीर मैंने CreateAI.in से बनाई है।'
+      });
+      shareHint.textContent='शेयर मेन्यू खुल गया है। अब '+platform+' चुनें।';
+      return;
+    }catch(error){
+      if(error && error.name==='AbortError') return;
+    }
+  }
+  const imageUrl=URL.createObjectURL(currentImageBlob);
+  const tempLink=document.createElement('a');
+  tempLink.href=imageUrl;
+  tempLink.download=currentImageFileName;
+  document.body.appendChild(tempLink);
+  tempLink.click();
+  tempLink.remove();
+  setTimeout(()=>URL.revokeObjectURL(imageUrl),60000);
+  if(platform==='WhatsApp'){
+    const message=encodeURIComponent('यह AI तस्वीर मैंने CreateAI.in पर बनाई है। तस्वीर डाउनलोड हो गई है—WhatsApp चैट में इसे फोटो के रूप में जोड़कर भेजें। https://createai.in');
+    window.open('https://wa.me/?text='+message,'_blank','noopener');
+    shareHint.textContent='तस्वीर डाउनलोड हो गई है। WhatsApp में 📎 दबाकर Gallery से तस्वीर चुनें।';
+  }else{
+    shareHint.textContent='तस्वीर डाउनलोड हो गई है। Instagram खोलें और पोस्ट या स्टोरी में इसे Gallery से चुनें।';
+    window.open('https://www.instagram.com/','_blank','noopener');
+  }
 }
-async function saveGalleryImage(blob,details){
-  const db=await openGalleryDB();
-  return new Promise((resolve,reject)=>{
-    const tx=db.transaction('images','readwrite');
-    const request=tx.objectStore('images').add({...details,blob,createdAt:Date.now()});
-    request.onsuccess=()=>resolve(request.result);
-    request.onerror=()=>reject(request.error);
-    tx.oncomplete=()=>db.close();
-  });
-}
-async function readGalleryImages(){
-  const db=await openGalleryDB();
-  return new Promise((resolve,reject)=>{
-    const tx=db.transaction('images','readonly');
-    const request=tx.objectStore('images').getAll();
-    request.onsuccess=()=>resolve(request.result.sort((a,b)=>b.createdAt-a.createdAt));
-    request.onerror=()=>reject(request.error);
-    tx.oncomplete=()=>db.close();
-  });
-}
-async function deleteGalleryImage(id){
-  const db=await openGalleryDB();
-  return new Promise((resolve,reject)=>{
-    const tx=db.transaction('images','readwrite');
-    tx.objectStore('images').delete(id);
-    tx.oncomplete=()=>{db.close();resolve();};
-    tx.onerror=()=>reject(tx.error);
-  });
-}
-async function renderSavedGallery(){
-  const grid=document.getElementById('savedGallery');
-  const count=document.getElementById('savedCount');
-  const empty=document.getElementById('galleryEmpty');
-  grid.innerHTML='';
-  try{
-    const items=await readGalleryImages();
-    count.textContent=items.length+' तस्वीरें सेव हैं।';
-    empty.hidden=items.length!==0;
-    items.forEach(item=>{
-      const card=document.createElement('article');card.className='art-card';
-      const img=document.createElement('img');img.src=URL.createObjectURL(item.blob);img.alt=item.prompt||'Saved AI image';img.loading='lazy';
-      img.style.cssText='width:100%;max-height:360px;object-fit:contain;background:#100f1c;display:block';
-      const body=document.createElement('div');body.className='art-body';
-      const title=document.createElement('h3');title.textContent=new Date(item.createdAt).toLocaleString('hi-IN');
-      const desc=document.createElement('p');desc.textContent=(item.prompt||'AI image').slice(0,150);
-      const actions=document.createElement('div');actions.className='actions';
-      const download=document.createElement('a');download.href=img.src;download.download='CreateAI-image-'+item.id+'.png';download.textContent='Download';download.className='secondary';download.style.cssText='display:block;text-align:center;padding:11px;border-radius:10px;color:white';
-      const remove=document.createElement('button');remove.type='button';remove.textContent='Delete';remove.className='secondary';remove.style.width='auto';remove.addEventListener('click',async()=>{await deleteGalleryImage(item.id);URL.revokeObjectURL(img.src);renderSavedGallery();});
-      actions.append(download,remove);body.append(title,desc,actions);card.append(img,body);grid.append(card);
-    });
-  }catch(error){count.textContent='Gallery लोड नहीं हो पाई। कृपया ब्राउज़र में साइट डेटा/स्टोरेज की अनुमति जाँचें।';console.error(error);}
-}
-renderSavedGallery();
+
+shareWhatsApp.addEventListener('click',()=>shareGeneratedImage('WhatsApp'));
+shareInstagram.addEventListener('click',()=>shareGeneratedImage('Instagram'));
 
 generateButton.addEventListener('click', async()=>{
   const prompt=promptBox.value.trim();
@@ -336,7 +320,8 @@ generateButton.addEventListener('click', async()=>{
   generateButton.disabled=true;
   generateButton.textContent='⏳ फोटो बन रही है...';
   statusBox.textContent='AI आपकी तस्वीर तैयार कर रहा है। इसमें थोड़ा समय लग सकता है।';
-  downloadLink.style.display='none';
+  imageActions.style.display='none';
+  currentImageBlob=null;
   try{
     const selectedRatio=ratioBox.value;
     const [ratioWidth,ratioHeight]=selectedRatio.split(':').map(Number);
@@ -351,31 +336,22 @@ generateButton.addEventListener('click', async()=>{
     result.style.objectFit='contain';
     result.style.borderRadius='10px';
     preview.appendChild(result);
-    const saveImage=async()=>{
-      try{
-        const response=await fetch(result.src);
-        const blob=await response.blob();
-        const objectUrl=URL.createObjectURL(blob);
-        downloadLink.href=objectUrl;
-        downloadLink.style.display='block';
-      }catch(e){
-        downloadLink.href=result.src;
-        downloadLink.target='_blank';
-        downloadLink.style.display='block';
-      }
-    };
-    await saveImage();
     try{
-      const imageResponse=await fetch(result.src);
-      if(!imageResponse.ok) throw new Error('Image fetch failed');
-      const imageBlob=await imageResponse.blob();
-      await saveGalleryImage(imageBlob,{prompt,style:styleBox.value,ratio:selectedRatio});
-      await renderSavedGallery();
-      statusBox.textContent='तस्वीर तैयार है और My Gallery में सेव हो गई है!';
-    }catch(saveError){
-      console.warn('Gallery save failed:',saveError);
-      statusBox.textContent='तस्वीर तैयार है, लेकिन अपने-आप सेव नहीं हो पाई। Download कर लें।';
+      const response=await fetch(result.src);
+      currentImageBlob=await response.blob();
+      const extension=(currentImageBlob.type||'image/png').includes('jpeg')?'jpg':'png';
+      currentImageFileName='createai-image-'+Date.now()+'.'+extension;
+      const objectUrl=URL.createObjectURL(currentImageBlob);
+      downloadLink.href=objectUrl;
+      downloadLink.download=currentImageFileName;
+    }catch(fetchError){
+      currentImageBlob=null;
+      downloadLink.href=result.src;
+      downloadLink.target='_blank';
+      downloadLink.download='createai-image.png';
     }
+    imageActions.style.display='flex';
+    statusBox.textContent='तस्वीर तैयार है! अब Download, WhatsApp या Instagram चुनें।';
   }catch(error){
     console.error(error);
     statusBox.textContent='फोटो नहीं बन पाई। दोबारा कोशिश करें या Puter अकाउंट/usage allowance जाँचें।';
