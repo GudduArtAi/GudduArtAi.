@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#17152b">
-<title>GudduArt AI — Photo Generator</title>
+<meta name="description" content="CreateAI.in पर AI की मदद से मुफ्त में अपनी कल्पना की तस्वीरें बनाइए।">
+<title>CreateAI.in — Free AI Photo Generator</title>
 <style>
 :root{--bg:#0e0d18;--panel:#19172a;--muted:#b8b3ca;--accent:#9b72ff;--accent2:#6c4bd8}
 *{box-sizing:border-box}
@@ -35,7 +36,7 @@ footer{text-align:center;color:#918ba7;font-size:12px;padding:22px}
 </style>
 </head>
 <body>
-<header><div class="logo">🎨 GudduArt <span>AI</span></div><div class="pill">AI PHOTO GENERATOR</div></header>
+<header><div class="logo">✨ CreateAI<span>.in</span></div><div class="pill">AI PHOTO GENERATOR</div></header>
 <main>
 <section class="hero"><h1>आपकी कल्पना, आपकी तस्वीर ✨</h1><p>अपना विचार लिखिए और AI से तस्वीर बनाइए।</p></section>
 <div class="layout">
@@ -72,14 +73,14 @@ footer{text-align:center;color:#918ba7;font-size:12px;padding:22px}
 </section>
 <section class="panel">
   <label>आपकी बनाई हुई फोटो</label>
-  <div class="preview" id="preview"><div class="empty"><div class="emoji">🖼️</div><div>आपकी AI फोटो यहाँ दिखाई देगी</div></div></div>
+  <div class="preview" id="preview"><div class="empty"><div class="emoji">🖼️</div><div>आपकी AI तस्वीर यहाँ दिखाई देगी</div></div></div>
   <div class="actions">
-    <a id="downloadLink" download="gudduart-ai-image.png" style="display:none"><button class="secondary" type="button">⬇ Download Photo</button></a>
+    <a id="downloadLink" download="createai-image.png" style="display:none"><button class="secondary" type="button">⬇ Download Photo</button></a>
   </div>
 </section>
 </div>
 </main>
-<footer>GudduArt AI · शुरुआती संस्करण · अपनी कल्पना से नई तस्वीरें बनाएँ</footer>
+<footer>CreateAI.in · Free AI Photo Generator · अपनी कल्पना से नई तस्वीरें बनाएँ</footer>
 <script src="https://js.puter.com/v2/"></script>
 <script>
 const promptBox=document.getElementById('prompt');
@@ -108,7 +109,7 @@ generateButton.addEventListener('click', async()=>{
     // Pass the aspect ratio to Puter itself; prompt text alone does not guarantee output dimensions.
     const result=await puter.ai.txt2img(fullPrompt,{ratio:{w:ratioWidth,h:ratioHeight}});
     preview.innerHTML='';
-    result.alt='GudduArt AI generated image';
+    result.alt='CreateAI.in generated image';
     result.style.maxWidth='100%';
     result.style.maxHeight='620px';
     result.style.objectFit='contain';
