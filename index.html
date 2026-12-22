@@ -10,7 +10,16 @@
 :root{--bg:#0e0d18;--panel:#19172a;--muted:#b8b3ca;--accent:#9b72ff;--accent2:#6c4bd8}
 *{box-sizing:border-box}
 body{margin:0;background:linear-gradient(145deg,#100e1e,#17132a 55%,#101827);color:#f7f5ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-header{padding:22px 18px 12px;max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:18px;max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:#d8d1ec;text-decoration:none;font-size:13px}nav a:hover{color:#fff}
+.hero{ text-align:center;padding:42px 0 30px}.hero h1{font-size:clamp(30px,6vw,50px);margin:0 0 10px}.hero p{color:var(--muted);margin:0 auto;max-width:650px;line-height:1.65}
+.hero .eyebrow{display:inline-block;color:#d8caff;background:#28213e;border:1px solid #51466f;border-radius:99px;padding:7px 12px;font-size:12px;margin-bottom:15px}
+.section{margin-top:38px}.section-title{text-align:center;margin:0 0 8px;font-size:25px}.section-subtitle{text-align:center;color:var(--muted);font-size:14px;margin:0 auto 20px;max-width:650px}
+.feature-grid,.prompt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{background:rgba(25,23,42,.8);border:1px solid #34304b;border-radius:16px;padding:17px}.feature .icon{font-size:25px}.feature h3{margin:9px 0 6px;font-size:16px}.feature p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.prompt-card{background:rgba(25,23,42,.8);border:1px solid #34304b;border-radius:15px;padding:15px}.prompt-card h3{margin:0 0 8px;font-size:15px}.prompt-card p{font-size:12px;color:var(--muted);line-height:1.5;min-height:55px}.prompt-card button{font-size:12px;padding:10px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{padding:16px;border-radius:15px;background:#19172a;border:1px solid #34304b}.step b{display:block;margin-bottom:6px}.step p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.info-panel{background:rgba(25,23,42,.75);border:1px solid #34304b;border-radius:16px;padding:20px;color:var(--muted);font-size:13px;line-height:1.7}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.preview{min-height:280px}.panel{padding:16px}.feature-grid,.prompt-grid,.steps{grid-template-columns:1fr}.hero{padding-top:28px}}
 .logo{font-size:22px;font-weight:800;letter-spacing:.2px}.logo span{color:#b69aff}
 .pill{font-size:12px;border:1px solid #51466f;border-radius:99px;padding:6px 10px;color:#d7cbff}
 main{max-width:1000px;margin:auto;padding:20px 18px 50px}
@@ -36,10 +45,10 @@ footer{text-align:center;color:#918ba7;font-size:12px;padding:22px}
 </style>
 </head>
 <body>
-<header><div class="logo">✨ CreateAI<span>.in</span></div><div class="pill">AI PHOTO GENERATOR</div></header>
+<header><div class="logo">✨ CreateAI<span>.in</span></div><nav aria-label="मुख्य मेन्यू"><a href="#generator">Generator</a><a href="#features">Features</a><a href="#prompts">Prompt Ideas</a><a href="#about">About</a></nav><div class="pill">FREE AI CREATOR</div></header>
 <main>
-<section class="hero"><h1>आपकी कल्पना, आपकी तस्वीर ✨</h1><p>अपना विचार लिखिए और AI से तस्वीर बनाइए।</p></section>
-<div class="layout">
+<section class="hero"><div class="eyebrow">✨ CREATE • IMAGINE • INSPIRE</div><h1>अपनी कल्पना को तस्वीर बनाइए</h1><p>CreateAI.in पर अपना विचार लिखें, पसंदीदा स्टाइल चुनें और AI की मदद से नई तस्वीर तैयार करें। शुरुआत करने के लिए नीचे Prompt लिखें या कोई Prompt Idea चुनें।</p></section>
+<div class="layout" id="generator">
 <section class="panel">
   <div class="field">
     <label for="prompt">आप कैसी फोटो बनाना चाहते हैं?</label>
@@ -79,8 +88,35 @@ footer{text-align:center;color:#918ba7;font-size:12px;padding:22px}
   </div>
 </section>
 </div>
+<section class="section" id="features">
+  <h2 class="section-title">CreateAI.in पर क्या कर सकते हैं?</h2>
+  <p class="section-subtitle">अपनी जरूरत के हिसाब से अलग-अलग तरह की AI तस्वीरें बनाने की शुरुआत करें।</p>
+  <div class="feature-grid">
+    <article class="feature"><div class="icon">🖌️</div><h3>कई Art Styles</h3><p>Realistic, Colour Pencil Sketch, Painting, 3D, Anime और Watercolor जैसे स्टाइल चुनें।</p></article>
+    <article class="feature"><div class="icon">📐</div><h3>अलग-अलग आकार</h3><p>Reels, Instagram पोस्ट, Square और YouTube के लिए अलग aspect ratio चुनें।</p></article>
+    <article class="feature"><div class="icon">⬇️</div><h3>डाउनलोड करें</h3><p>तस्वीर तैयार होने के बाद उसे अपने डिवाइस में डाउनलोड करें और इस्तेमाल करें।</p></article>
+  </div>
+</section>
+<section class="section" id="prompts">
+  <h2 class="section-title">Prompt Ideas</h2>
+  <p class="section-subtitle">इन उदाहरणों में से कोई एक चुनें। यह Prompt Generator बॉक्स में भर जाएगा; आप इसे बदल भी सकते हैं।</p>
+  <div class="prompt-grid">
+    <article class="prompt-card"><h3>🌄 पहाड़ों में सूर्योदय</h3><p>सुबह की सुनहरी रोशनी में पहाड़ों के बीच शांत झील, हल्का कोहरा और प्राकृतिक सुंदरता।</p><button class="secondary use-prompt" data-prompt="सुबह की सुनहरी रोशनी में पहाड़ों के बीच शांत झील, हल्का कोहरा, पानी में पहाड़ों का प्रतिबिंब और प्राकृतिक सुंदरता।">Use this prompt</button></article>
+    <article class="prompt-card"><h3>🙏 भक्तिमय हनुमान जी</h3><p>हनुमान जी का सुंदर भक्तिमय चित्र, पारंपरिक भारतीय कला और बारीक विवरण।</p><button class="secondary use-prompt" data-prompt="हनुमान जी का सुंदर भक्तिमय चित्र, शांत और दिव्य भाव, पारंपरिक भारतीय कला, बारीक आभूषण और सुंदर पृष्ठभूमि।">Use this prompt</button></article>
+    <article class="prompt-card"><h3>🌸 फूलों का बगीचा</h3><p>रंग-बिरंगे फूल, तितलियाँ, मुलायम धूप और dreamy garden atmosphere।</p><button class="secondary use-prompt" data-prompt="रंग-बिरंगे फूलों से भरा सुंदर बगीचा, फूलों पर बैठी तितलियाँ, मुलायम सुबह की धूप और मनमोहक प्राकृतिक दृश्य।">Use this prompt</button></article>
+  </div>
+</section>
+<section class="section">
+  <h2 class="section-title">कैसे इस्तेमाल करें?</h2>
+  <p class="section-subtitle">तीन आसान चरणों में अपनी AI तस्वीर बनाएं।</p>
+  <div class="steps"><article class="step"><b>1. अपना विचार लिखें</b><p>आप कैसी तस्वीर चाहते हैं, उसका साफ विवरण Prompt बॉक्स में लिखें।</p></article><article class="step"><b>2. Style और Size चुनें</b><p>अपनी पसंद का Art Style और तस्वीर का अनुपात चुनें।</p></article><article class="step"><b>3. Generate और Download</b><p>Generate Image दबाएं। तस्वीर तैयार होने पर Download Photo चुनें।</p></article></div>
+</section>
+<section class="section" id="about"><h2 class="section-title">CreateAI.in के बारे में</h2><div class="info-panel">CreateAI.in एक AI creative tool है, जहाँ आप अपने लिखे हुए विचारों से AI तस्वीरें बनाने की कोशिश कर सकते हैं। यह वेबसाइट अभी शुरुआती चरण में है। AI सेवा की उपलब्धता और उपयोग की सीमा संबंधित सेवा प्रदाता तथा आपके अकाउंट की allowance पर निर्भर कर सकती है।</div></section>
 </main>
 <footer>CreateAI.in · Free AI Photo Generator · अपनी कल्पना से नई तस्वीरें बनाएँ</footer>
+<script>
+document.querySelectorAll('.use-prompt').forEach(button=>{button.addEventListener('click',()=>{const box=document.getElementById('prompt');box.value=button.dataset.prompt;document.getElementById('generator').scrollIntoView({behavior:'smooth'});box.focus();});});
+</script>
 <script src="https://js.puter.com/v2/"></script>
 <script>
 const promptBox=document.getElementById('prompt');
