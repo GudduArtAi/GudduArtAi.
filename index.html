@@ -42,10 +42,26 @@ button:disabled{opacity:.55;cursor:wait}
 footer{text-align:center;color:#918ba7;font-size:12px;padding:22px}
 .note{background:#211d35;border-left:3px solid #9b72ff;border-radius:9px;padding:11px 13px;color:#d6d0e7;font-size:12px;line-height:1.5;margin-top:15px}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.preview{min-height:280px}.panel{padding:16px}}
+
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.art-card{border:1px solid #34304b;border-radius:16px;overflow:hidden;background:rgba(25,23,42,.9)}
+.art-visual{min-height:150px;display:flex;align-items:center;justify-content:center;font-size:56px;position:relative;overflow:hidden}
+.art-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff08,transparent 55%,#0003)}
+.art-visual span{position:relative;z-index:1;filter:drop-shadow(0 5px 10px #0007)}
+.art-body{padding:14px}.art-body h3{font-size:15px;margin:0 0 6px}.art-body p{font-size:12px;color:var(--muted);line-height:1.5;min-height:36px;margin:0 0 12px}
+.library-tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 15px}
+.library-tools input,.library-tools select{flex:1;min-width:150px;border:1px solid #49435f;border-radius:12px;background:#100f1c;color:#fff;padding:12px;font:inherit}
+.prompt-library{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.library-item{background:rgba(25,23,42,.85);border:1px solid #34304b;border-radius:14px;padding:14px}
+.library-item h3{font-size:14px;margin:0 0 7px}.library-item p{font-size:12px;line-height:1.55;color:var(--muted);margin:0 0 12px}
+.library-item .tag{display:inline-block;font-size:10px;color:#d7c9ff;border:1px solid #51466f;border-radius:99px;padding:4px 8px;margin-bottom:8px}
+.tutorial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.gallery-grid,.prompt-library,.tutorial-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
-<header><div class="logo">✨ CreateAI<span>.in</span></div><nav aria-label="मुख्य मेन्यू"><a href="#generator">Generator</a><a href="#features">Features</a><a href="#prompts">Prompt Ideas</a><a href="#about">About</a></nav><div class="pill">FREE AI CREATOR</div></header>
+<header><div class="logo">✨ CreateAI<span>.in</span></div><nav aria-label="मुख्य मेन्यू"><a href="#generator">Generator</a><a href="#features">Features</a><a href="#gallery">Art Gallery</a><a href="#prompts">Prompt Library</a><a href="#tutorials">Tutorials</a><a href="#about">About</a></nav><div class="pill">FREE AI CREATOR</div></header>
 <main>
 <section class="hero"><div class="eyebrow">✨ CREATE • IMAGINE • INSPIRE</div><h1>अपनी कल्पना को तस्वीर बनाइए</h1><p>CreateAI.in पर अपना विचार लिखें, पसंदीदा स्टाइल चुनें और AI की मदद से नई तस्वीर तैयार करें। शुरुआत करने के लिए नीचे Prompt लिखें या कोई Prompt Idea चुनें।</p></section>
 <div class="layout" id="generator">
@@ -97,6 +113,52 @@ footer{text-align:center;color:#918ba7;font-size:12px;padding:22px}
     <article class="feature"><div class="icon">⬇️</div><h3>डाउनलोड करें</h3><p>तस्वीर तैयार होने के बाद उसे अपने डिवाइस में डाउनलोड करें और इस्तेमाल करें।</p></article>
   </div>
 </section>
+
+<section class="section" id="gallery">
+  <h2 class="section-title">AI Art Gallery</h2>
+  <p class="section-subtitle">अपनी पसंद की कला चुनें और उसी तरह की तस्वीर बनाने के लिए Prompt Generator में भेजें। ये प्रेरणा के उदाहरण हैं, तैयार डाउनलोड इमेज नहीं।</p>
+  <div class="gallery-grid">
+    <article class="art-card"><div class="art-visual" style="background:radial-gradient(circle at 50% 35%,#f9c56a,#8b4d72 48%,#211b42)"><span>🙏</span></div><div class="art-body"><h3>Devotional Art</h3><p>भक्तिमय भारतीय कला और पारंपरिक सजावट।</p><button class="secondary use-prompt" data-prompt="हनुमान जी का दिव्य और भक्तिमय चित्र, पारंपरिक भारतीय मंदिर कला, सुंदर मुकुट और आभूषण, शांत भाव, सुनहरी रोशनी, बारीक विवरण।">Create this style</button></div></article>
+    <article class="art-card"><div class="art-visual" style="background:linear-gradient(145deg,#d7b8a1,#8e6d91 48%,#273c5b)"><span>✏️</span></div><div class="art-body"><h3>Pencil Sketch</h3><p>हाथ से बने रंगीन पेंसिल स्केच का लुक।</p><button class="secondary use-prompt" data-prompt="एक सुंदर हाथ से बना रंगीन पेंसिल स्केच, कागज की स्पष्ट बनावट, बारीक पेंसिल स्ट्रोक, प्राकृतिक शेडिंग और handmade artwork।">Create this style</button></div></article>
+    <article class="art-card"><div class="art-visual" style="background:linear-gradient(145deg,#f7d58b,#8bb9b0 52%,#42627a)"><span>🌄</span></div><div class="art-body"><h3>Nature & Landscape</h3><p>पहाड़, झील, जंगल और सुंदर प्राकृतिक दृश्य।</p><button class="secondary use-prompt" data-prompt="ऊँचे पहाड़ों के बीच शांत झील, सूर्योदय की सुनहरी रोशनी, हल्का कोहरा, पानी में पहाड़ों का प्रतिबिंब, cinematic landscape photography।">Create this style</button></div></article>
+    <article class="art-card"><div class="art-visual" style="background:linear-gradient(145deg,#e9b4c7,#a77bc6 55%,#3c376d)"><span>🌸</span></div><div class="art-body"><h3>Fantasy Art</h3><p>कल्पनाशील दुनिया और cinematic रंग।</p><button class="secondary use-prompt" data-prompt="एक जादुई fantasy garden, चमकते फूल, छोटे प्रकाश कण, रहस्यमय पेड़, dreamy atmosphere, विस्तृत cinematic fantasy art।">Create this style</button></div></article>
+    <article class="art-card"><div class="art-visual" style="background:linear-gradient(145deg,#f2c6a8,#e78d7b 50%,#6b568e)"><span>🎨</span></div><div class="art-body"><h3>Watercolor</h3><p>हल्के रंगों और कागज की बनावट वाली पेंटिंग।</p><button class="secondary use-prompt" data-prompt="सुंदर watercolor painting, हल्के पारदर्शी रंग, मुलायम brush strokes, handmade watercolor paper texture, elegant composition।">Create this style</button></div></article>
+    <article class="art-card"><div class="art-visual" style="background:linear-gradient(145deg,#6ec5d7,#4e6bb0 50%,#25294f)"><span>🤖</span></div><div class="art-body"><h3>3D & Anime</h3><p>रंगीन 3D illustration और anime-inspired दृश्य।</p><button class="secondary use-prompt" data-prompt="एक आकर्षक high quality 3D animated illustration, expressive character, सुंदर cinematic lighting, detailed environment, vibrant colors।">Create this style</button></div></article>
+  </div>
+</section>
+
+<section class="section" id="library">
+  <h2 class="section-title">Prompt Library</h2>
+  <p class="section-subtitle">नीचे दिए गए prompts को खोजें, चुनें और एक क्लिक में Generator में इस्तेमाल करें।</p>
+  <div class="library-tools">
+    <input id="promptSearch" type="search" placeholder="Prompt खोजें..." aria-label="Prompt खोजें">
+    <select id="promptCategory" aria-label="Category चुनें">
+      <option value="all">सभी Categories</option><option value="devotional">Devotional</option><option value="nature">Nature</option><option value="sketch">Sketch</option><option value="creative">Creative</option>
+    </select>
+  </div>
+  <div class="prompt-library" id="promptLibrary">
+    <article class="library-item" data-category="devotional"><span class="tag">Devotional</span><h3>हनुमान जी का दिव्य स्केच</h3><p>हनुमान जी का हाथ से बना विस्तृत रंगीन पेंसिल स्केच, पारंपरिक आभूषण, शांत दिव्य भाव, handmade paper texture, fine pencil shading।</p><button class="secondary use-prompt" data-prompt="हनुमान जी का हाथ से बना विस्तृत रंगीन पेंसिल स्केच, पारंपरिक आभूषण, शांत दिव्य भाव, handmade paper texture, fine pencil shading।">Use Prompt</button></article>
+    <article class="library-item" data-category="devotional"><span class="tag">Devotional</span><h3>राधा-कृष्ण की सुंदर पेंटिंग</h3><p>राधा और कृष्ण का सुंदर पारंपरिक भारतीय चित्र, वृंदावन का वातावरण, कोमल रंग, फूलों की सजावट और बारीक कलात्मक विवरण।</p><button class="secondary use-prompt" data-prompt="राधा और कृष्ण का सुंदर पारंपरिक भारतीय चित्र, वृंदावन का वातावरण, कोमल रंग, फूलों की सजावट और बारीक कलात्मक विवरण।">Use Prompt</button></article>
+    <article class="library-item" data-category="nature"><span class="tag">Nature</span><h3>चाँदनी रात का नदी किनारा</h3><p>चाँदनी रात में शांत नदी, पानी पर चाँद का प्रतिबिंब, किनारे पर पेड़ और हल्की धुंध, शांत cinematic दृश्य।</p><button class="secondary use-prompt" data-prompt="चाँदनी रात में शांत नदी, पानी पर चाँद का प्रतिबिंब, किनारे पर पेड़ और हल्की धुंध, शांत cinematic दृश्य।">Use Prompt</button></article>
+    <article class="library-item" data-category="nature"><span class="tag">Nature</span><h3>फूलों का सुंदर बगीचा</h3><p>रंग-बिरंगे फूलों से भरा बगीचा, तितलियाँ, सुबह की सुनहरी धूप, प्राकृतिक रंग और विस्तृत विवरण।</p><button class="secondary use-prompt" data-prompt="रंग-बिरंगे फूलों से भरा बगीचा, तितलियाँ, सुबह की सुनहरी धूप, प्राकृतिक रंग और विस्तृत विवरण।">Use Prompt</button></article>
+    <article class="library-item" data-category="sketch"><span class="tag">Sketch</span><h3>Vintage Ink Sketch</h3><p>black and white hand-drawn ink sketch, fine pen strokes, detailed cross-hatching, handmade paper texture, vintage illustration।</p><button class="secondary use-prompt" data-prompt="black and white hand-drawn ink sketch, fine pen strokes, detailed cross-hatching, handmade paper texture, vintage illustration।">Use Prompt</button></article>
+    <article class="library-item" data-category="sketch"><span class="tag">Sketch</span><h3>रफ हैंडमेड पेपर स्केच</h3><p>rough handmade pencil sketch, visible paper grain, loose expressive pencil lines, natural shading and authentic hand-drawn look।</p><button class="secondary use-prompt" data-prompt="rough handmade pencil sketch, visible paper grain, loose expressive pencil lines, natural shading and authentic hand-drawn look।">Use Prompt</button></article>
+    <article class="library-item" data-category="creative"><span class="tag">Creative</span><h3>जादुई Fantasy महल</h3><p>बादलों के ऊपर तैरता जादुई महल, चमकते सितारे, सुनहरी रोशनी और dreamy fantasy atmosphere।</p><button class="secondary use-prompt" data-prompt="बादलों के ऊपर तैरता जादुई महल, चमकते सितारे, सुनहरी रोशनी और dreamy fantasy atmosphere, highly detailed fantasy concept art।">Use Prompt</button></article>
+    <article class="library-item" data-category="creative"><span class="tag">Creative</span><h3>3D Cute Character</h3><p>एक प्यारा 3D animated character, expressive eyes, soft studio lighting, colorful background और polished render।</p><button class="secondary use-prompt" data-prompt="एक प्यारा 3D animated character, expressive eyes, soft studio lighting, colorful background और polished render, high quality 3D render।">Use Prompt</button></article>
+  </div>
+  <p class="hint" id="promptCount" aria-live="polite"></p>
+</section>
+
+<section class="section" id="tutorials">
+  <h2 class="section-title">AI Art सीखें</h2>
+  <p class="section-subtitle">बेहतर AI तस्वीरें बनाने के लिए इन आसान बातों से शुरुआत करें।</p>
+  <div class="tutorial-grid">
+    <article class="feature"><div class="icon">✍️</div><h3>अच्छा Prompt कैसे लिखें?</h3><p>Subject, action, background, art style, lighting और details साफ-साफ लिखें।</p></article>
+    <article class="feature"><div class="icon">📱</div><h3>सही Image Ratio चुनें</h3><p>Reels के लिए 9:16, Instagram portrait के लिए 4:5, square पोस्ट के लिए 1:1 और YouTube के लिए 16:9 चुनें।</p></article>
+    <article class="feature"><div class="icon">🖼️</div><h3>Art Style चुनना सीखें</h3><p>Pencil Sketch, Watercolor, Realistic और Fantasy जैसे style को अपने विचार के अनुसार चुनें।</p></article>
+  </div>
+</section>
+
 <section class="section" id="prompts">
   <h2 class="section-title">Prompt Ideas</h2>
   <p class="section-subtitle">इन उदाहरणों में से कोई एक चुनें। यह Prompt Generator बॉक्स में भर जाएगा; आप इसे बदल भी सकते हैं।</p>
@@ -113,8 +175,30 @@ footer{text-align:center;color:#918ba7;font-size:12px;padding:22px}
 </section>
 <section class="section" id="about"><h2 class="section-title">CreateAI.in के बारे में</h2><div class="info-panel">CreateAI.in एक AI creative tool है, जहाँ आप अपने लिखे हुए विचारों से AI तस्वीरें बनाने की कोशिश कर सकते हैं। यह वेबसाइट अभी शुरुआती चरण में है। AI सेवा की उपलब्धता और उपयोग की सीमा संबंधित सेवा प्रदाता तथा आपके अकाउंट की allowance पर निर्भर कर सकती है।</div></section>
 </main>
-<footer>CreateAI.in · Free AI Photo Generator · अपनी कल्पना से नई तस्वीरें बनाएँ</footer>
+<footer>CreateAI.in · Free AI Photo Generator · Art Gallery · Prompt Library · Tutorials</footer>
 <script>
+
+const promptSearch=document.getElementById('promptSearch');
+const promptCategory=document.getElementById('promptCategory');
+const promptItems=[...document.querySelectorAll('#promptLibrary .library-item')];
+const promptCount=document.getElementById('promptCount');
+function filterPromptLibrary(){
+  const query=(promptSearch.value||'').toLocaleLowerCase();
+  const category=promptCategory.value;
+  let shown=0;
+  promptItems.forEach(item=>{
+    const matchesText=item.textContent.toLocaleLowerCase().includes(query);
+    const matchesCategory=category==='all'||item.dataset.category===category;
+    const visible=matchesText&&matchesCategory;
+    item.hidden=!visible;
+    if(visible) shown++;
+  });
+  promptCount.textContent=shown+' prompts दिखाई दे रहे हैं।';
+}
+promptSearch.addEventListener('input',filterPromptLibrary);
+promptCategory.addEventListener('change',filterPromptLibrary);
+filterPromptLibrary();
+
 document.querySelectorAll('.use-prompt').forEach(button=>{button.addEventListener('click',()=>{const box=document.getElementById('prompt');box.value=button.dataset.prompt;document.getElementById('generator').scrollIntoView({behavior:'smooth'});box.focus();});});
 </script>
 <script src="https://js.puter.com/v2/"></script>
