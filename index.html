@@ -58,10 +58,34 @@ footer{text-align:center;color:#918ba7;font-size:12px;padding:22px}
 .tutorial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:760px){.gallery-grid,.prompt-library,.tutorial-grid{grid-template-columns:1fr}}
 
+
+.menu-dots{position:fixed;top:14px;left:14px;z-index:1002;width:44px;height:44px;padding:0;border:1px solid #51496c;border-radius:13px;background:#211d35;color:#fff;font-size:25px;font-weight:900;line-height:1;box-shadow:0 6px 20px #0005}
+.menu-dots:hover{background:#30274b}
+.quick-menu{position:fixed;top:66px;left:14px;z-index:1001;width:min(265px,calc(100vw - 28px));padding:12px;border:1px solid #51496c;border-radius:16px;background:#19172a;box-shadow:0 18px 48px #0009}
+.quick-menu[hidden]{display:none}
+.quick-menu-title{padding:8px 10px 11px;color:#b69aff;font-weight:800;font-size:13px}
+.quick-menu a{display:block;padding:12px 11px;border-radius:10px;color:#eee9ff;text-decoration:none;font-size:14px}
+.quick-menu a:hover,.quick-menu a:focus{background:#30274b;color:#fff;outline:none}
+header{padding-left:70px}
+@media(max-width:760px){header{padding-left:70px;padding-top:18px}.menu-dots{top:12px;left:12px}}
+
 </style>
 </head>
 <body>
-<header><div class="logo">✨ CreateAI<span>.in</span></div><nav aria-label="मुख्य मेन्यू"><a href="#generator">Generator</a><a href="#features">Features</a><a href="#gallery">Art Gallery</a><a href="#prompts">Prompt Library</a><a href="#tutorials">Tutorials</a><a href="#about">About</a></nav><div class="pill">FREE AI CREATOR</div></header>
+
+<button class="menu-dots" id="menuDots" type="button" aria-label="मेन्यू खोलें" aria-expanded="false" aria-controls="quickMenu">☰</button>
+<nav class="quick-menu" id="quickMenu" aria-label="वेबसाइट मेन्यू" hidden>
+  <div class="quick-menu-title">CreateAI.in मेन्यू</div>
+  <a href="#generator">✨ AI Generator</a>
+  <a href="#features">⭐ Features</a>
+  <a href="#gallery">🖼️ Art Gallery</a>
+  <a href="#library">📚 Prompt Library</a>
+  <a href="#prompts">💡 Prompt Ideas</a>
+  <a href="#tutorials">🎓 Tutorials</a>
+  <a href="#about">ℹ️ About Us</a>
+</nav>
+
+<header><div class="logo">✨ CreateAI<span>.in</span></div><div class="pill">FREE AI CREATOR</div></header>
 <main>
 <section class="hero"><div class="eyebrow">✨ CREATE • IMAGINE • INSPIRE</div><h1>अपनी कल्पना को तस्वीर बनाइए</h1><p>CreateAI.in पर अपना विचार लिखें, पसंदीदा स्टाइल चुनें और AI की मदद से नई तस्वीर तैयार करें। शुरुआत करने के लिए नीचे Prompt लिखें या कोई Prompt Idea चुनें।</p></section>
 <div class="layout" id="generator">
@@ -177,6 +201,25 @@ footer{text-align:center;color:#918ba7;font-size:12px;padding:22px}
 </main>
 <footer>CreateAI.in · Free AI Photo Generator · Art Gallery · Prompt Library · Tutorials</footer>
 <script>
+
+const menuDots=document.getElementById('menuDots');
+const quickMenu=document.getElementById('quickMenu');
+function closeQuickMenu(){
+  quickMenu.hidden=true;
+  menuDots.setAttribute('aria-expanded','false');
+}
+menuDots.addEventListener('click',()=>{
+  const opening=quickMenu.hidden;
+  quickMenu.hidden=!opening;
+  menuDots.setAttribute('aria-expanded',String(opening));
+});
+quickMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeQuickMenu));
+document.addEventListener('click',event=>{
+  if(!quickMenu.hidden&&!quickMenu.contains(event.target)&&!menuDots.contains(event.target)) closeQuickMenu();
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape') closeQuickMenu();
+});
 
 const promptSearch=document.getElementById('promptSearch');
 const promptCategory=document.getElementById('promptCategory');
