@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17152b">
+<title>GudduArt AI — Photo Generator</title>
+<style>
+:root{--bg:#0e0d18;--panel:#19172a;--muted:#b8b3ca;--accent:#9b72ff;--accent2:#6c4bd8}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#100e1e,#17132a 55%,#101827);color:#f7f5ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:22px 18px 12px;max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:22px;font-weight:800;letter-spacing:.2px}.logo span{color:#b69aff}
+.pill{font-size:12px;border:1px solid #51466f;border-radius:99px;padding:6px 10px;color:#d7cbff}
+main{max-width:1000px;margin:auto;padding:20px 18px 50px}
+.hero{text-align:center;padding:22px 0 28px}.hero h1{font-size:clamp(29px,6vw,48px);margin:0 0 9px}.hero p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:rgba(25,23,42,.94);border:1px solid #34304b;border-radius:20px;padding:20px;box-shadow:0 15px 45px #0003}
+label{display:block;font-weight:650;margin:0 0 9px}
+textarea,select{width:100%;border:1px solid #49435f;border-radius:12px;background:#100f1c;color:#fff;padding:13px;font:inherit;outline:none}
+textarea{min-height:135px;resize:vertical}textarea:focus,select:focus{border-color:var(--accent)}
+.field{margin-bottom:17px}.hint{font-size:12px;color:var(--muted);margin-top:7px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;border-radius:12px;padding:13px 16px;background:linear-gradient(100deg,var(--accent),var(--accent2));color:white;font-weight:750;font-size:15px;cursor:pointer;width:100%}
+button:disabled{opacity:.55;cursor:wait}
+.secondary{background:#29253d;border:1px solid #4a4265}
+#status{min-height:24px;color:#d5c9ff;font-size:13px;margin-top:12px}
+.preview{min-height:360px;border:1px dashed #51496c;border-radius:16px;background:#100f1c;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:12px}
+.preview img{max-width:100%;max-height:620px;object-fit:contain;border-radius:10px}
+.empty{text-align:center;color:var(--muted);padding:30px}.empty .emoji{font-size:48px;margin-bottom:12px}
+.actions{display:flex;gap:10px;margin-top:13px}.actions a{flex:1;text-decoration:none}
+footer{text-align:center;color:#918ba7;font-size:12px;padding:22px}
+.note{background:#211d35;border-left:3px solid #9b72ff;border-radius:9px;padding:11px 13px;color:#d6d0e7;font-size:12px;line-height:1.5;margin-top:15px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.preview{min-height:280px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="logo">🎨 GudduArt <span>AI</span></div><div class="pill">AI PHOTO GENERATOR</div></header>
+<main>
+<section class="hero"><h1>आपकी कल्पना, आपकी तस्वीर ✨</h1><p>अपना विचार लिखिए और AI से तस्वीर बनाइए।</p></section>
+<div class="layout">
+<section class="panel">
+  <div class="field">
+    <label for="prompt">आप कैसी फोटो बनाना चाहते हैं?</label>
+    <textarea id="prompt" placeholder="उदाहरण: एक सुंदर पहाड़ी झील के किनारे सूर्योदय, सुनहरी रोशनी, बेहद बारीक प्राकृतिक विवरण..."></textarea>
+    <div class="hint">जितना स्पष्ट विवरण देंगे, उतना बेहतर परिणाम मिल सकता है।</div>
+  </div>
+  <div class="controls">
+    <div class="field"><label for="style">फोटो का स्टाइल</label>
+      <select id="style">
+        <option value="photorealistic, highly detailed photography">Realistic</option>
+        <option value="handmade colour pencil sketch, visible pencil shading, fine hand-drawn details">Colour Pencil Sketch</option>
+        <option value="beautiful traditional painting, rich artistic brushwork">Painting</option>
+        <option value="high quality 3D render">3D</option>
+        <option value="anime illustration, detailed background">Anime</option>
+        <option value="watercolor illustration, delicate paper texture">Watercolor</option>
+        <option value="cinematic fantasy concept art">Fantasy Art</option>
+      </select>
+    </div>
+    <div class="field"><label for="ratio">फोटो का साइज</label>
+      <select id="ratio">
+        <option value="vertical portrait composition, aspect ratio 9:16">9:16 — Reel</option>
+        <option value="portrait composition, aspect ratio 4:5">4:5 — Instagram</option>
+        <option value="square composition, aspect ratio 1:1">1:1 — Square</option>
+        <option value="landscape composition, aspect ratio 16:9">16:9 — YouTube</option>
+      </select>
+    </div>
+  </div>
+  <button id="generate">✨ Generate Image</button>
+  <div id="status" role="status">तस्वीर बनाने के लिए अपना Prompt लिखें।</div>
+  <div class="note">पहली बार Generate दबाने पर Puter अकाउंट से साइन इन करने की अनुमति माँगी जा सकती है। इस्तेमाल की सीमा आपके अकाउंट की उपलब्ध allowance पर निर्भर करेगी।</div>
+</section>
+<section class="panel">
+  <label>आपकी बनाई हुई फोटो</label>
+  <div class="preview" id="preview"><div class="empty"><div class="emoji">🖼️</div><div>आपकी AI फोटो यहाँ दिखाई देगी</div></div></div>
+  <div class="actions">
+    <a id="downloadLink" download="gudduart-ai-image.png" style="display:none"><button class="secondary" type="button">⬇ Download Photo</button></a>
+  </div>
+</section>
+</div>
+</main>
+<footer>GudduArt AI · शुरुआती संस्करण · अपनी कल्पना से नई तस्वीरें बनाएँ</footer>
+<script src="https://js.puter.com/v2/"></script>
+<script>
+const promptBox=document.getElementById('prompt');
+const styleBox=document.getElementById('style');
+const ratioBox=document.getElementById('ratio');
+const generateButton=document.getElementById('generate');
+const statusBox=document.getElementById('status');
+const preview=document.getElementById('preview');
+const downloadLink=document.getElementById('downloadLink');
+
+generateButton.addEventListener('click', async()=>{
+  const prompt=promptBox.value.trim();
+  if(!prompt){statusBox.textContent='पहले अपनी फोटो का विवरण लिखिए।';promptBox.focus();return;}
+  if(!window.puter || !puter.ai || !puter.ai.txt2img){
+    statusBox.textContent='AI सेवा अभी लोड नहीं हुई। इंटरनेट जाँचकर पेज दोबारा खोलें।';return;
+  }
+  generateButton.disabled=true;
+  generateButton.textContent='⏳ फोटो बन रही है...';
+  statusBox.textContent='AI आपकी तस्वीर तैयार कर रहा है। इसमें थोड़ा समय लग सकता है।';
+  downloadLink.style.display='none';
+  try{
+    const fullPrompt=prompt+', '+styleBox.value+', '+ratioBox.value+', beautiful composition, high quality, no watermark';
+    const result=await puter.ai.txt2img(fullPrompt);
+    preview.innerHTML='';
+    result.alt='GudduArt AI generated image';
+    result.style.maxWidth='100%';
+    result.style.maxHeight='620px';
+    result.style.objectFit='contain';
+    result.style.borderRadius='10px';
+    preview.appendChild(result);
+    const saveImage=async()=>{
+      try{
+        const response=await fetch(result.src);
+        const blob=await response.blob();
+        const objectUrl=URL.createObjectURL(blob);
+        downloadLink.href=objectUrl;
+        downloadLink.style.display='block';
+      }catch(e){
+        downloadLink.href=result.src;
+        downloadLink.target='_blank';
+        downloadLink.style.display='block';
+      }
+    };
+    await saveImage();
+    statusBox.textContent='तस्वीर तैयार है! आप इसे डाउनलोड कर सकते हैं।';
+  }catch(error){
+    console.error(error);
+    statusBox.textContent='फोटो नहीं बन पाई। दोबारा कोशिश करें या Puter अकाउंट/usage allowance जाँचें।';
+  }finally{
+    generateButton.disabled=false;
+    generateButton.textContent='✨ Generate Image';
+  }
+});
+</script>
+</body>
+</html>
