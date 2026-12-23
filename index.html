@@ -141,7 +141,7 @@ header{padding-left:70px}
   </div>
   <button id="generate">✨ Generate Image</button>
   <div id="status" role="status">तस्वीर बनाने के लिए अपना Prompt लिखें।</div>
-  <div class="note">इमेज बनाने के लिए Pollinations की Classic सेवा इस्तेमाल होती है। यह बिना अकाउंट और API key के उपलब्ध है, लेकिन सामान्यतः एक IP से लगभग 45 सेकंड में एक इमेज की सीमा है। सेवा की उपलब्धता और गति बदल सकती है।</div>
+  <div class="note">मुफ्त इमेज सेवा में एक IP से लगभग 45 सेकंड में एक तस्वीर की सीमा है। कुछ Prompts सुरक्षा फ़िल्टर से अस्वीकार हो सकते हैं। सेवा की उपलब्धता बदल सकती है।</div>
 </section>
 <section class="panel">
   <label>आपकी बनाई हुई फोटो</label>
@@ -357,7 +357,7 @@ generateButton.addEventListener('click', async()=>{
     selectedRatio==='16:9'?'wide landscape framing':'square framing';
   const fullPrompt=prompt+', '+styleBox.value+', '+framing+', composition designed specifically for '+selectedRatio+' aspect ratio, high quality, no watermark';
   const imageUrl='https://image.pollinations.ai/prompt/'+encodeURIComponent(fullPrompt)+
-    '?width='+width+'&height='+height+'&nologo=true&seed='+Date.now();
+    '?width='+width+'&height='+height;
 
   const result=document.createElement('img');
   result.alt='CreateAI.in generated image';
