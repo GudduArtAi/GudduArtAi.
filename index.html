@@ -141,7 +141,7 @@ header{padding-left:70px}
   </div>
   <button id="generate">✨ Generate Image</button>
   <div id="status" role="status">तस्वीर बनाने के लिए अपना Prompt लिखें।</div>
-  <div class="note">पहली बार Generate दबाने पर Puter अकाउंट से साइन इन करने की अनुमति माँगी जा सकती है। इस्तेमाल की सीमा आपके अकाउंट की उपलब्ध allowance पर निर्भर करेगी।</div>
+  <div class="note">इमेज बनाने के लिए Pollinations की Classic सेवा इस्तेमाल होती है। यह बिना अकाउंट और API key के उपलब्ध है, लेकिन सामान्यतः एक IP से लगभग 45 सेकंड में एक इमेज की सीमा है। सेवा की उपलब्धता और गति बदल सकती है।</div>
 </section>
 <section class="panel">
   <label>आपकी बनाई हुई फोटो</label>
@@ -270,7 +270,6 @@ filterPromptLibrary();
 
 document.querySelectorAll('.use-prompt').forEach(button=>{button.addEventListener('click',()=>{const box=document.getElementById('prompt');box.value=button.dataset.prompt;document.getElementById('generator').scrollIntoView({behavior:'smooth'});box.focus();});});
 </script>
-<script src="https://js.puter.com/v2/"></script>
 <script>
 const promptBox=document.getElementById('prompt');
 const styleBox=document.getElementById('style');
@@ -285,12 +284,19 @@ const shareInstagram=document.getElementById('shareInstagram');
 const shareHint=document.getElementById('shareHint');
 let currentImageBlob=null;
 let currentImageFileName='createai-image.png';
+let lastGenerationAt=0;
+
+function imageDimensions(ratio){
+  const parts=ratio.split(':').map(Number);
+  const scale=768/Math.max(parts[0],parts[1]);
+  return {width:Math.round(parts[0]*scale),height:Math.round(parts[1]*scale)};
+}
 
 async function shareGeneratedImage(platform){
   if(!currentImageBlob){
     downloadLink.click();
     if(platform==='WhatsApp'){
-      const message=encodeURIComponent('यह तस्वीर मैंने CreateAI.in पर बनाई है। डाउनलोड की गई तस्वीर WhatsApp चैट में जोड़कर भेजें। https://createai.in');
+      const message=encodeURIComponent('यह तस्वीर मैंने CreateAI.in पर बनाई है। डाउनलोड की गई तस्वीर WhatsApp चैट में जोड़कर भेजें।');
       window.open('https://wa.me/?text='+message,'_blank','noopener');
     }else{
       window.open('https://www.instagram.com/','_blank','noopener');
@@ -298,14 +304,10 @@ async function shareGeneratedImage(platform){
     shareHint.textContent='तस्वीर डाउनलोड करें, फिर '+platform+' में Gallery से चुनकर शेयर करें।';
     return;
   }
-  const file=new File([currentImageBlob],currentImageFileName,{type:currentImageBlob.type||'image/png'});
+  const file=new File([currentImageBlob],currentImageFileName,{type:currentImageBlob.type||'image/jpeg'});
   if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
     try{
-      await navigator.share({
-        files:[file],
-        title:'CreateAI.in की AI तस्वीर',
-        text:'यह तस्वीर मैंने CreateAI.in से बनाई है।'
-      });
+      await navigator.share({files:[file],title:'CreateAI.in की AI तस्वीर',text:'यह तस्वीर मैंने CreateAI.in से बनाई है।'});
       shareHint.textContent='शेयर मेन्यू खुल गया है। अब '+platform+' चुनें।';
       return;
     }catch(error){
@@ -321,8 +323,7 @@ async function shareGeneratedImage(platform){
   tempLink.remove();
   setTimeout(()=>URL.revokeObjectURL(imageUrl),60000);
   if(platform==='WhatsApp'){
-    const message=encodeURIComponent('यह AI तस्वीर मैंने CreateAI.in पर बनाई है। तस्वीर डाउनलोड हो गई है—WhatsApp चैट में इसे फोटो के रूप में जोड़कर भेजें। https://createai.in');
-    window.open('https://wa.me/?text='+message,'_blank','noopener');
+    window.open('https://wa.me/?text='+encodeURIComponent('यह AI तस्वीर मैंने CreateAI.in पर बनाई है। तस्वीर डाउनलोड हो गई है—WhatsApp चैट में फोटो के रूप में जोड़कर भेजें।'),'_blank','noopener');
     shareHint.textContent='तस्वीर डाउनलोड हो गई है। WhatsApp में 📎 दबाकर Gallery से तस्वीर चुनें।';
   }else{
     shareHint.textContent='तस्वीर डाउनलोड हो गई है। Instagram खोलें और पोस्ट या स्टोरी में इसे Gallery से चुनें।';
@@ -336,47 +337,69 @@ shareInstagram.addEventListener('click',()=>shareGeneratedImage('Instagram'));
 generateButton.addEventListener('click', async()=>{
   const prompt=promptBox.value.trim();
   if(!prompt){statusBox.textContent='पहले अपनी फोटो का विवरण लिखिए।';promptBox.focus();return;}
-  if(!window.puter || !puter.ai || !puter.ai.txt2img){
-    statusBox.textContent='AI सेवा अभी लोड नहीं हुई। इंटरनेट जाँचकर पेज दोबारा खोलें।';return;
+
+  const waitMs=45000-(Date.now()-lastGenerationAt);
+  if(lastGenerationAt && waitMs>0){
+    statusBox.textContent='मुफ्त सेवा की सीमा के कारण कृपया '+Math.ceil(waitMs/1000)+' सेकंड बाद फिर कोशिश करें।';
+    return;
   }
+
   generateButton.disabled=true;
   generateButton.textContent='⏳ फोटो बन रही है...';
   statusBox.textContent='AI आपकी तस्वीर तैयार कर रहा है। इसमें थोड़ा समय लग सकता है।';
   imageActions.style.display='none';
   currentImageBlob=null;
+
+  const selectedRatio=ratioBox.value;
+  const {width,height}=imageDimensions(selectedRatio);
+  const framing=selectedRatio==='9:16'?'vertical portrait framing, tall full-height composition':
+    selectedRatio==='4:5'?'portrait framing':
+    selectedRatio==='16:9'?'wide landscape framing':'square framing';
+  const fullPrompt=prompt+', '+styleBox.value+', '+framing+', composition designed specifically for '+selectedRatio+' aspect ratio, high quality, no watermark';
+  const imageUrl='https://image.pollinations.ai/prompt/'+encodeURIComponent(fullPrompt)+
+    '?width='+width+'&height='+height+'&nologo=true&seed='+Date.now();
+
+  const result=document.createElement('img');
+  result.alt='CreateAI.in generated image';
+  result.style.maxWidth='100%';
+  result.style.maxHeight='620px';
+  result.style.objectFit='contain';
+  result.style.borderRadius='10px';
+
   try{
-    const selectedRatio=ratioBox.value;
-    const [ratioWidth,ratioHeight]=selectedRatio.split(':').map(Number);
-    const framing=selectedRatio==='9:16'?'vertical portrait framing, tall full-height composition':selectedRatio==='4:5'?'portrait framing':selectedRatio==='16:9'?'wide landscape framing':'square framing';
-    const fullPrompt=prompt+', '+styleBox.value+', '+framing+', composition designed specifically for '+selectedRatio+' aspect ratio, high quality, no watermark';
-    // Pass the aspect ratio to Puter itself; prompt text alone does not guarantee output dimensions.
-    const result=await puter.ai.txt2img(fullPrompt,{ratio:{w:ratioWidth,h:ratioHeight}});
+    await new Promise((resolve,reject)=>{
+      const timeout=setTimeout(()=>reject(new Error('Image generation timed out')),120000);
+      result.onload=()=>{clearTimeout(timeout);resolve();};
+      result.onerror=()=>{clearTimeout(timeout);reject(new Error('Image service unavailable'));};
+      result.src=imageUrl;
+    });
+
     preview.innerHTML='';
-    result.alt='CreateAI.in generated image';
-    result.style.maxWidth='100%';
-    result.style.maxHeight='620px';
-    result.style.objectFit='contain';
-    result.style.borderRadius='10px';
     preview.appendChild(result);
+    lastGenerationAt=Date.now();
+
     try{
       const response=await fetch(result.src);
+      if(!response.ok) throw new Error('Could not fetch generated image');
       currentImageBlob=await response.blob();
-      const extension=(currentImageBlob.type||'image/png').includes('jpeg')?'jpg':'png';
+      const extension=(currentImageBlob.type||'image/jpeg').includes('png')?'png':'jpg';
       currentImageFileName='createai-image-'+Date.now()+'.'+extension;
       const objectUrl=URL.createObjectURL(currentImageBlob);
       downloadLink.href=objectUrl;
       downloadLink.download=currentImageFileName;
+      downloadLink.target='';
     }catch(fetchError){
       currentImageBlob=null;
       downloadLink.href=result.src;
       downloadLink.target='_blank';
-      downloadLink.download='createai-image.png';
+      downloadLink.download='createai-image.jpg';
     }
+
     imageActions.style.display='flex';
     statusBox.textContent='तस्वीर तैयार है! अब Download, WhatsApp या Instagram चुनें।';
   }catch(error){
     console.error(error);
-    statusBox.textContent='फोटो नहीं बन पाई। दोबारा कोशिश करें या Puter अकाउंट/usage allowance जाँचें।';
+    statusBox.textContent='अभी तस्वीर नहीं बन पाई। थोड़ी देर बाद दोबारा कोशिश करें। मुफ्त सेवा में कभी-कभी व्यस्तता या अस्थायी सीमा हो सकती है।';
   }finally{
     generateButton.disabled=false;
     generateButton.textContent='✨ Generate Image';
