@@ -2,103 +2,143 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17122b">
   <title>GudduArt AI Photo Generator</title>
-  <script src="https://js.puter.com/v2/"></script>
   <style>
     *{box-sizing:border-box}
-    body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(145deg,#17122b,#30204b);color:#fff;min-height:100vh;padding:22px}
-    .wrap{max-width:760px;margin:0 auto}
+    body{margin:0;padding:20px;font-family:Arial,sans-serif;background:linear-gradient(145deg,#17122b,#30204b);color:#fff;min-height:100vh}
+    .wrap{max-width:760px;margin:auto}
     header{text-align:center;padding:18px 8px 24px}
-    h1{margin:0 0 8px;font-size:clamp(27px,6vw,40px)}
+    h1{font-size:clamp(28px,6vw,40px);margin:0 0 8px}
     header p{color:#d9cdec;margin:0}
     .panel{background:#fff;color:#211a2d;border-radius:18px;padding:20px;box-shadow:0 12px 36px #0005}
     label{display:block;font-weight:700;margin:14px 0 7px}
     textarea,select{width:100%;border:1px solid #d8d1e2;border-radius:10px;padding:12px;font-size:16px;background:#fff;color:#211a2d}
     textarea{min-height:125px;resize:vertical}
-    button{border:0;border-radius:11px;padding:14px 18px;font-size:16px;font-weight:700;cursor:pointer}
+    button{border:0;border-radius:11px;padding:13px 16px;font-size:16px;font-weight:700;cursor:pointer}
     #generate{width:100%;margin-top:18px;background:#6d35c5;color:#fff}
-    button:disabled{opacity:.6;cursor:wait}
-    #status{color:#5a456e;text-align:center;min-height:24px;margin:14px 0}
+    button:disabled{opacity:.55;cursor:wait}
+    #status{text-align:center;min-height:24px;margin:14px 0;color:#59476a;line-height:1.5}
     #result{display:grid;gap:12px;justify-items:center}
     #result img{display:block;max-width:100%;height:auto;border-radius:12px}
-    #download{display:none;background:#16834a;color:#fff;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700}
-    .note{font-size:13px;color:#6b6174;line-height:1.5;margin-top:16px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    .actions button{background:#16834a;color:white}
+    .note{font-size:13px;color:#6b6174;line-height:1.55;margin-top:16px}
     footer{text-align:center;color:#cbbddd;font-size:13px;padding:20px}
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <h1>✨ GudduArt AI</h1>
-      <p>Apne ideas se AI photos banaiye</p>
-    </header>
-    <section class="panel">
-      <label for="prompt">Photo ka description likhiye</label>
-      <textarea id="prompt" placeholder="Example: Lord Hanuman standing on a mountain at sunrise, devotional atmosphere, detailed traditional Indian artwork..."></textarea>
+<main class="wrap">
+  <header>
+    <h1>✨ GudduArt AI</h1>
+    <p>Apne ideas se AI photos banaiye</p>
+  </header>
+  <section class="panel">
+    <label for="prompt">Photo ka description likhiye</label>
+    <textarea id="prompt" placeholder="Example: Lord Hanuman standing on a mountain at sunrise, devotional atmosphere, handmade colour pencil sketch..."></textarea>
+    <label for="ratio">Photo size</label>
+    <select id="ratio">
+      <option value="9:16">9:16 – Reels / Shorts</option>
+      <option value="1:1">1:1 – Square</option>
+      <option value="4:5">4:5 – Instagram post</option>
+      <option value="16:9">16:9 – YouTube</option>
+    </select>
+    <button id="generate" type="button">Generate Photo</button>
+    <p id="status" role="status">Free service: ek image ke baad agla generate karne ke liye 45 seconds rukna pad sakta hai.</p>
+    <div id="result"></div>
+    <div class="actions" id="actions" hidden>
+      <button id="download" type="button">Download Photo</button>
+      <button id="open" type="button">Open Photo</button>
+    </div>
+    <p class="note">
+      Yeh version Puter ke bajay Pollinations Classic free image endpoint use karta hai. Isme account/API key ki zaroorat nahi hoti, lekin free service par aam taur par ek image per 45 seconds per IP ki limit hai. Service kabhi busy ya unavailable ho sakti hai. <br>
+      कृपया ध्यान दें: यह शुरुआती मुफ्त सेवा है; unlimited या हमेशा उपलब्ध रहने की गारंटी नहीं है।
+    </p>
+  </section>
+  <footer>© GudduArt AI</footer>
+</main>
+<script>
+(() => {
+  const promptBox = document.getElementById('prompt');
+  const ratioBox = document.getElementById('ratio');
+  const generateButton = document.getElementById('generate');
+  const statusBox = document.getElementById('status');
+  const resultBox = document.getElementById('result');
+  const actions = document.getElementById('actions');
+  const downloadButton = document.getElementById('download');
+  const openButton = document.getElementById('open');
+  let imageUrl = '';
+  let lastStarted = 0;
 
-      <label for="ratio">Photo size</label>
-      <select id="ratio">
-        <option value="9:16">9:16 – Reels / Shorts</option>
-        <option value="1:1">1:1 – Square</option>
-        <option value="4:5">4:5 – Instagram post</option>
-        <option value="16:9">16:9 – YouTube</option>
-      </select>
+  function dimensions(ratio) {
+    return {'9:16':[432,768], '1:1':[768,768], '4:5':[614,768], '16:9':[768,432]}[ratio];
+  }
 
-      <button id="generate" type="button">Generate Photo</button>
-      <p id="status" role="status"></p>
-      <div id="result"></div>
-      <a id="download" download="GudduArt-AI-Photo.png">Download Photo</a>
-      <p class="note">Pehli baar image banane par Puter account sign-in ya permission maang sakta hai. Internet connection zaroori hai. Image generation ki availability aur limits service par depend karti hain.</p>
-    </section>
-    <footer>© GudduArt AI</footer>
-  </main>
+  generateButton.addEventListener('click', () => {
+    const prompt = promptBox.value.trim();
+    if (!prompt) {
+      statusBox.textContent = 'Pehle photo ka description likhiye.';
+      promptBox.focus();
+      return;
+    }
 
-  <script>
-    const promptBox = document.getElementById('prompt');
-    const ratioBox = document.getElementById('ratio');
-    const generateButton = document.getElementById('generate');
-    const statusBox = document.getElementById('status');
-    const resultBox = document.getElementById('result');
-    const downloadLink = document.getElementById('download');
+    const wait = 45000 - (Date.now() - lastStarted);
+    if (lastStarted && wait > 0) {
+      statusBox.textContent = `Free service ki limit: kripya ${Math.ceil(wait/1000)} seconds baad dobara try karein.`;
+      return;
+    }
 
-    generateButton.addEventListener('click', async () => {
-      const prompt = promptBox.value.trim();
-      if (!prompt) {
-        statusBox.textContent = 'Pehle photo ka description likhiye.';
-        promptBox.focus();
-        return;
-      }
+    const [width, height] = dimensions(ratioBox.value);
+    const finalPrompt = `${prompt}. Portrait composition, detailed high quality artwork. No captions, no written text, no logo.`;
+    const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(finalPrompt)}?width=${width}&height=${height}&nologo=true&private=true&seed=${Date.now()}`;
 
-      generateButton.disabled = true;
-      generateButton.textContent = 'Generating...';
-      statusBox.textContent = 'Photo ban rahi hai. Kripya wait karein...';
-      resultBox.replaceChildren();
-      downloadLink.style.display = 'none';
+    generateButton.disabled = true;
+    lastStarted = Date.now();
+    statusBox.textContent = 'Photo ban rahi hai. Kripya page band na karein...';
+    resultBox.replaceChildren();
+    actions.hidden = true;
 
-      try {
-        const fullPrompt = `${prompt}. Composition aspect ratio ${ratioBox.value}. No captions, no written text, no logo, no watermark.`;
-        const imageElement = await puter.ai.txt2img(fullPrompt);
-        imageElement.style.maxWidth = '100%';
-        imageElement.style.height = 'auto';
-        imageElement.alt = 'AI generated photo';
-        resultBox.appendChild(imageElement);
+    const img = new Image();
+    img.alt = 'GudduArt AI generated photo';
+    img.onload = () => {
+      resultBox.appendChild(img);
+      imageUrl = url;
+      actions.hidden = false;
+      statusBox.textContent = 'Photo ready hai! Download Photo par tap karein.';
+      generateButton.disabled = false;
+    };
+    img.onerror = () => {
+      statusBox.textContent = 'Photo abhi generate nahi ho payi. 45 seconds baad dobara try karein; service busy bhi ho sakti hai.';
+      generateButton.disabled = false;
+    };
+    img.src = url;
+  });
 
-        const source = imageElement.currentSrc || imageElement.src;
-        if (source) {
-          downloadLink.href = source;
-          downloadLink.style.display = 'inline-block';
-        }
-        statusBox.textContent = 'Photo ready hai!';
-      } catch (error) {
-        console.error(error);
-        statusBox.textContent = 'Photo nahi ban payi. Internet check karein, phir dobara try karein. Agar sign-in ya permission ka message aaye to use complete karein.';
-      } finally {
-        generateButton.disabled = false;
-        generateButton.textContent = 'Generate Photo';
-      }
-    });
-  </script>
+  downloadButton.addEventListener('click', async () => {
+    if (!imageUrl) return;
+    try {
+      const response = await fetch(imageUrl);
+      if (!response.ok) throw new Error('Download failed');
+      const blob = await response.blob();
+      const objectUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = objectUrl;
+      a.download = 'GudduArt-AI-Photo.jpg';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(objectUrl);
+    } catch (e) {
+      window.open(imageUrl, '_blank', 'noopener');
+      statusBox.textContent = 'Photo naye tab mein khul gayi hai. Wahan se image ko long-press karke save karein.';
+    }
+  });
+
+  openButton.addEventListener('click', () => {
+    if (imageUrl) window.open(imageUrl, '_blank', 'noopener');
+  });
+})();
+</script>
 </body>
 </html>
