@@ -1,364 +1,104 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#17152b">
-<meta name="description" content="CreateAI.in पर AI की मदद से मुफ्त में अपनी कल्पना की तस्वीरें बनाइए।">
-<title>CreateAI.in — Free AI Photo Generator</title>
-<style>
-:root{--bg:#0e0d18;--panel:#19172a;--muted:#b8b3ca;--accent:#9b72ff;--accent2:#6c4bd8}
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(145deg,#100e1e,#17132a 55%,#101827);color:#f7f5ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-header{padding:18px;max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:#d8d1ec;text-decoration:none;font-size:13px}nav a:hover{color:#fff}
-.hero{ text-align:center;padding:42px 0 30px}.hero h1{font-size:clamp(30px,6vw,50px);margin:0 0 10px}.hero p{color:var(--muted);margin:0 auto;max-width:650px;line-height:1.65}
-.hero .eyebrow{display:inline-block;color:#d8caff;background:#28213e;border:1px solid #51466f;border-radius:99px;padding:7px 12px;font-size:12px;margin-bottom:15px}
-.section{margin-top:38px}.section-title{text-align:center;margin:0 0 8px;font-size:25px}.section-subtitle{text-align:center;color:var(--muted);font-size:14px;margin:0 auto 20px;max-width:650px}
-.feature-grid,.prompt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{background:rgba(25,23,42,.8);border:1px solid #34304b;border-radius:16px;padding:17px}.feature .icon{font-size:25px}.feature h3{margin:9px 0 6px;font-size:16px}.feature p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
-.prompt-card{background:rgba(25,23,42,.8);border:1px solid #34304b;border-radius:15px;padding:15px}.prompt-card h3{margin:0 0 8px;font-size:15px}.prompt-card p{font-size:12px;color:var(--muted);line-height:1.5;min-height:55px}.prompt-card button{font-size:12px;padding:10px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{padding:16px;border-radius:15px;background:#19172a;border:1px solid #34304b}.step b{display:block;margin-bottom:6px}.step p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
-.info-panel{background:rgba(25,23,42,.75);border:1px solid #34304b;border-radius:16px;padding:20px;color:var(--muted);font-size:13px;line-height:1.7}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.preview{min-height:280px}.panel{padding:16px}.feature-grid,.prompt-grid,.steps{grid-template-columns:1fr}.hero{padding-top:28px}}
-.logo{font-size:22px;font-weight:800;letter-spacing:.2px}.logo span{color:#b69aff}
-.pill{font-size:12px;border:1px solid #51466f;border-radius:99px;padding:6px 10px;color:#d7cbff}
-main{max-width:1000px;margin:auto;padding:20px 18px 50px}
-.hero{text-align:center;padding:22px 0 28px}.hero h1{font-size:clamp(29px,6vw,48px);margin:0 0 9px}.hero p{color:var(--muted);margin:0}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.panel{background:rgba(25,23,42,.94);border:1px solid #34304b;border-radius:20px;padding:20px;box-shadow:0 15px 45px #0003}
-label{display:block;font-weight:650;margin:0 0 9px}
-textarea,select{width:100%;border:1px solid #49435f;border-radius:12px;background:#100f1c;color:#fff;padding:13px;font:inherit;outline:none}
-textarea{min-height:135px;resize:vertical}textarea:focus,select:focus{border-color:var(--accent)}
-.field{margin-bottom:17px}.hint{font-size:12px;color:var(--muted);margin-top:7px}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{border:0;border-radius:12px;padding:13px 16px;background:linear-gradient(100deg,var(--accent),var(--accent2));color:white;font-weight:750;font-size:15px;cursor:pointer;width:100%}
-button:disabled{opacity:.55;cursor:wait}
-.secondary{background:#29253d;border:1px solid #4a4265}
-#status{min-height:24px;color:#d5c9ff;font-size:13px;margin-top:12px}
-.preview{min-height:360px;border:1px dashed #51496c;border-radius:16px;background:#100f1c;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:12px}
-.preview img{max-width:100%;max-height:620px;object-fit:contain;border-radius:10px}
-.empty{text-align:center;color:var(--muted);padding:30px}.empty .emoji{font-size:48px;margin-bottom:12px}
-.actions{display:flex;gap:10px;margin-top:13px}.actions a{flex:1;text-decoration:none}
-footer{text-align:center;color:#918ba7;font-size:12px;padding:22px}
-.note{background:#211d35;border-left:3px solid #9b72ff;border-radius:9px;padding:11px 13px;color:#d6d0e7;font-size:12px;line-height:1.5;margin-top:15px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.preview{min-height:280px}.panel{padding:16px}}
-
-.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.art-card{border:1px solid #34304b;border-radius:16px;overflow:hidden;background:rgba(25,23,42,.9)}
-.art-visual{min-height:150px;display:flex;align-items:center;justify-content:center;font-size:56px;position:relative;overflow:hidden}
-.art-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff08,transparent 55%,#0003)}
-.art-visual span{position:relative;z-index:1;filter:drop-shadow(0 5px 10px #0007)}
-.art-body{padding:14px}.art-body h3{font-size:15px;margin:0 0 6px}.art-body p{font-size:12px;color:var(--muted);line-height:1.5;min-height:36px;margin:0 0 12px}
-.library-tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 15px}
-.library-tools input,.library-tools select{flex:1;min-width:150px;border:1px solid #49435f;border-radius:12px;background:#100f1c;color:#fff;padding:12px;font:inherit}
-.prompt-library{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.library-item{background:rgba(25,23,42,.85);border:1px solid #34304b;border-radius:14px;padding:14px}
-.library-item h3{font-size:14px;margin:0 0 7px}.library-item p{font-size:12px;line-height:1.55;color:var(--muted);margin:0 0 12px}
-.library-item .tag{display:inline-block;font-size:10px;color:#d7c9ff;border:1px solid #51466f;border-radius:99px;padding:4px 8px;margin-bottom:8px}
-.tutorial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:760px){.gallery-grid,.prompt-library,.tutorial-grid{grid-template-columns:1fr}}
-
-
-.menu-dots{position:fixed;top:14px;left:14px;z-index:1002;width:44px;height:44px;padding:0;border:1px solid #51496c;border-radius:13px;background:#211d35;color:#fff;font-size:25px;font-weight:900;line-height:1;box-shadow:0 6px 20px #0005}
-.menu-dots:hover{background:#30274b}
-.quick-menu{position:fixed;top:66px;left:14px;z-index:1001;width:min(265px,calc(100vw - 28px));padding:12px;border:1px solid #51496c;border-radius:16px;background:#19172a;box-shadow:0 18px 48px #0009}
-.quick-menu[hidden]{display:none}
-.quick-menu-title{padding:8px 10px 11px;color:#b69aff;font-weight:800;font-size:13px}
-.quick-menu a{display:block;padding:12px 11px;border-radius:10px;color:#eee9ff;text-decoration:none;font-size:14px}
-.quick-menu a:hover,.quick-menu a:focus{background:#30274b;color:#fff;outline:none}
-header{padding-left:70px}
-@media(max-width:760px){header{padding-left:70px;padding-top:18px}.menu-dots{top:12px;left:12px}}
-
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17122b">
+  <title>GudduArt AI Photo Generator</title>
+  <script src="https://js.puter.com/v2/"></script>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(145deg,#17122b,#30204b);color:#fff;min-height:100vh;padding:22px}
+    .wrap{max-width:760px;margin:0 auto}
+    header{text-align:center;padding:18px 8px 24px}
+    h1{margin:0 0 8px;font-size:clamp(27px,6vw,40px)}
+    header p{color:#d9cdec;margin:0}
+    .panel{background:#fff;color:#211a2d;border-radius:18px;padding:20px;box-shadow:0 12px 36px #0005}
+    label{display:block;font-weight:700;margin:14px 0 7px}
+    textarea,select{width:100%;border:1px solid #d8d1e2;border-radius:10px;padding:12px;font-size:16px;background:#fff;color:#211a2d}
+    textarea{min-height:125px;resize:vertical}
+    button{border:0;border-radius:11px;padding:14px 18px;font-size:16px;font-weight:700;cursor:pointer}
+    #generate{width:100%;margin-top:18px;background:#6d35c5;color:#fff}
+    button:disabled{opacity:.6;cursor:wait}
+    #status{color:#5a456e;text-align:center;min-height:24px;margin:14px 0}
+    #result{display:grid;gap:12px;justify-items:center}
+    #result img{display:block;max-width:100%;height:auto;border-radius:12px}
+    #download{display:none;background:#16834a;color:#fff;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700}
+    .note{font-size:13px;color:#6b6174;line-height:1.5;margin-top:16px}
+    footer{text-align:center;color:#cbbddd;font-size:13px;padding:20px}
+  </style>
 </head>
 <body>
+  <main class="wrap">
+    <header>
+      <h1>✨ GudduArt AI</h1>
+      <p>Apne ideas se AI photos banaiye</p>
+    </header>
+    <section class="panel">
+      <label for="prompt">Photo ka description likhiye</label>
+      <textarea id="prompt" placeholder="Example: Lord Hanuman standing on a mountain at sunrise, devotional atmosphere, detailed traditional Indian artwork..."></textarea>
 
-<button class="menu-dots" id="menuDots" type="button" aria-label="मेन्यू खोलें" aria-expanded="false" aria-controls="quickMenu">☰</button>
-<nav class="quick-menu" id="quickMenu" aria-label="वेबसाइट मेन्यू" hidden>
-  <div class="quick-menu-title">CreateAI.in मेन्यू</div>
-  <a href="#generator">✨ AI Generator</a>
-  <a href="#features">⭐ Features</a>
-  <a href="#gallery">🖼️ Art Gallery</a>
-  <a href="#library">📚 Prompt Library</a>
-  <a href="#prompts">💡 Prompt Ideas</a>
-  <a href="#tutorials">🎓 Tutorials</a>
-  <a href="#about">ℹ️ About Us</a>
-</nav>
-
-<header><div class="logo">✨ CreateAI<span>.in</span></div><div class="pill">FREE AI CREATOR</div></header>
-<main>
-<section class="hero"><div class="eyebrow">✨ CREATE • IMAGINE • INSPIRE</div><h1>अपनी कल्पना को तस्वीर बनाइए</h1><p>CreateAI.in पर अपना विचार लिखें, पसंदीदा स्टाइल चुनें और AI की मदद से नई तस्वीर तैयार करें। शुरुआत करने के लिए नीचे Prompt लिखें या कोई Prompt Idea चुनें।</p></section>
-<div class="layout" id="generator">
-<section class="panel">
-  <div class="field">
-    <label for="prompt">आप कैसी फोटो बनाना चाहते हैं?</label>
-    <textarea id="prompt" placeholder="उदाहरण: एक सुंदर पहाड़ी झील के किनारे सूर्योदय, सुनहरी रोशनी, बेहद बारीक प्राकृतिक विवरण..."></textarea>
-    <div class="hint">जितना स्पष्ट विवरण देंगे, उतना बेहतर परिणाम मिल सकता है।</div>
-  </div>
-  <div class="controls">
-    <div class="field"><label for="style">फोटो का स्टाइल</label>
-      <select id="style">
-        <option value="photorealistic, highly detailed photography">Realistic</option>
-        <option value="handmade colour pencil sketch, visible pencil shading, fine hand-drawn details">Colour Pencil Sketch</option>
-        <option value="beautiful traditional painting, rich artistic brushwork">Painting</option>
-        <option value="high quality 3D render">3D</option>
-        <option value="anime illustration, detailed background">Anime</option>
-        <option value="watercolor illustration, delicate paper texture">Watercolor</option>
-        <option value="cinematic fantasy concept art">Fantasy Art</option>
-      </select>
-    </div>
-    <div class="field"><label for="ratio">फोटो का साइज</label>
+      <label for="ratio">Photo size</label>
       <select id="ratio">
-        <option value="9:16" selected>9:16 — Reel</option>
-        <option value="4:5">4:5 — Instagram</option>
-        <option value="1:1">1:1 — Square</option>
-        <option value="16:9">16:9 — YouTube</option>
+        <option value="9:16">9:16 – Reels / Shorts</option>
+        <option value="1:1">1:1 – Square</option>
+        <option value="4:5">4:5 – Instagram post</option>
+        <option value="16:9">16:9 – YouTube</option>
       </select>
-    </div>
-  </div>
-  <button id="generate">✨ Generate Image</button>
-  <div id="status" role="status">तस्वीर बनाने के लिए अपना Prompt लिखें।</div>
-  <div class="note">पहली बार Generate दबाने पर Puter अकाउंट से साइन इन करने की अनुमति माँगी जा सकती है। इस्तेमाल की सीमा आपके अकाउंट की उपलब्ध allowance पर निर्भर करेगी।</div>
-</section>
-<section class="panel">
-  <label>आपकी बनाई हुई फोटो</label>
-  <div class="preview" id="preview"><div class="empty"><div class="emoji">🖼️</div><div>आपकी AI तस्वीर यहाँ दिखाई देगी</div></div></div>
-  <div class="actions" id="imageActions" style="display:none;flex-wrap:wrap">
-    <a id="downloadLink" download="createai-image.png"><button class="secondary" type="button">⬇ Download Photo</button></a>
-    <button class="secondary" id="shareWhatsApp" type="button">🟢 WhatsApp</button>
-    <button class="secondary" id="shareInstagram" type="button">📸 Instagram</button>
-  </div>
-  <div class="hint" id="shareHint" aria-live="polite">इमेज बनने के बाद आप उसे WhatsApp या Instagram पर शेयर कर सकते हैं।</div>
-</section>
-</div>
-<section class="section" id="features">
-  <h2 class="section-title">CreateAI.in पर क्या कर सकते हैं?</h2>
-  <p class="section-subtitle">अपनी जरूरत के हिसाब से अलग-अलग तरह की AI तस्वीरें बनाने की शुरुआत करें।</p>
-  <div class="feature-grid">
-    <article class="feature"><div class="icon">🖌️</div><h3>कई Art Styles</h3><p>Realistic, Colour Pencil Sketch, Painting, 3D, Anime और Watercolor जैसे स्टाइल चुनें।</p></article>
-    <article class="feature"><div class="icon">📐</div><h3>अलग-अलग आकार</h3><p>Reels, Instagram पोस्ट, Square और YouTube के लिए अलग aspect ratio चुनें।</p></article>
-    <article class="feature"><div class="icon">⬇️</div><h3>डाउनलोड करें</h3><p>तस्वीर तैयार होने के बाद उसे अपने डिवाइस में डाउनलोड करें और इस्तेमाल करें।</p></article>
-  </div>
-</section>
 
-<section class="section" id="gallery">
-  <h2 class="section-title">AI Art Gallery</h2>
-  <p class="section-subtitle">अपनी पसंद की कला चुनें और उसी तरह की तस्वीर बनाने के लिए Prompt Generator में भेजें। ये प्रेरणा के उदाहरण हैं, तैयार डाउनलोड इमेज नहीं।</p>
-  <div class="gallery-grid">
-    <article class="art-card"><div class="art-visual" style="background:radial-gradient(circle at 50% 35%,#f9c56a,#8b4d72 48%,#211b42)"><span>🙏</span></div><div class="art-body"><h3>Devotional Art</h3><p>भक्तिमय भारतीय कला और पारंपरिक सजावट।</p><button class="secondary use-prompt" data-prompt="हनुमान जी का दिव्य और भक्तिमय चित्र, पारंपरिक भारतीय मंदिर कला, सुंदर मुकुट और आभूषण, शांत भाव, सुनहरी रोशनी, बारीक विवरण।">Create this style</button></div></article>
-    <article class="art-card"><div class="art-visual" style="background:linear-gradient(145deg,#d7b8a1,#8e6d91 48%,#273c5b)"><span>✏️</span></div><div class="art-body"><h3>Pencil Sketch</h3><p>हाथ से बने रंगीन पेंसिल स्केच का लुक।</p><button class="secondary use-prompt" data-prompt="एक सुंदर हाथ से बना रंगीन पेंसिल स्केच, कागज की स्पष्ट बनावट, बारीक पेंसिल स्ट्रोक, प्राकृतिक शेडिंग और handmade artwork।">Create this style</button></div></article>
-    <article class="art-card"><div class="art-visual" style="background:linear-gradient(145deg,#f7d58b,#8bb9b0 52%,#42627a)"><span>🌄</span></div><div class="art-body"><h3>Nature & Landscape</h3><p>पहाड़, झील, जंगल और सुंदर प्राकृतिक दृश्य।</p><button class="secondary use-prompt" data-prompt="ऊँचे पहाड़ों के बीच शांत झील, सूर्योदय की सुनहरी रोशनी, हल्का कोहरा, पानी में पहाड़ों का प्रतिबिंब, cinematic landscape photography।">Create this style</button></div></article>
-    <article class="art-card"><div class="art-visual" style="background:linear-gradient(145deg,#e9b4c7,#a77bc6 55%,#3c376d)"><span>🌸</span></div><div class="art-body"><h3>Fantasy Art</h3><p>कल्पनाशील दुनिया और cinematic रंग।</p><button class="secondary use-prompt" data-prompt="एक जादुई fantasy garden, चमकते फूल, छोटे प्रकाश कण, रहस्यमय पेड़, dreamy atmosphere, विस्तृत cinematic fantasy art।">Create this style</button></div></article>
-    <article class="art-card"><div class="art-visual" style="background:linear-gradient(145deg,#f2c6a8,#e78d7b 50%,#6b568e)"><span>🎨</span></div><div class="art-body"><h3>Watercolor</h3><p>हल्के रंगों और कागज की बनावट वाली पेंटिंग।</p><button class="secondary use-prompt" data-prompt="सुंदर watercolor painting, हल्के पारदर्शी रंग, मुलायम brush strokes, handmade watercolor paper texture, elegant composition।">Create this style</button></div></article>
-    <article class="art-card"><div class="art-visual" style="background:linear-gradient(145deg,#6ec5d7,#4e6bb0 50%,#25294f)"><span>🤖</span></div><div class="art-body"><h3>3D & Anime</h3><p>रंगीन 3D illustration और anime-inspired दृश्य।</p><button class="secondary use-prompt" data-prompt="एक आकर्षक high quality 3D animated illustration, expressive character, सुंदर cinematic lighting, detailed environment, vibrant colors।">Create this style</button></div></article>
-  </div>
-</section>
+      <button id="generate" type="button">Generate Photo</button>
+      <p id="status" role="status"></p>
+      <div id="result"></div>
+      <a id="download" download="GudduArt-AI-Photo.png">Download Photo</a>
+      <p class="note">Pehli baar image banane par Puter account sign-in ya permission maang sakta hai. Internet connection zaroori hai. Image generation ki availability aur limits service par depend karti hain.</p>
+    </section>
+    <footer>© GudduArt AI</footer>
+  </main>
 
-<section class="section" id="library">
-  <h2 class="section-title">Prompt Library</h2>
-  <p class="section-subtitle">नीचे दिए गए prompts को खोजें, चुनें और एक क्लिक में Generator में इस्तेमाल करें।</p>
-  <div class="library-tools">
-    <input id="promptSearch" type="search" placeholder="Prompt खोजें..." aria-label="Prompt खोजें">
-    <select id="promptCategory" aria-label="Category चुनें">
-      <option value="all">सभी Categories</option><option value="devotional">Devotional</option><option value="nature">Nature</option><option value="sketch">Sketch</option><option value="creative">Creative</option>
-    </select>
-  </div>
-  <div class="prompt-library" id="promptLibrary">
-    <article class="library-item" data-category="devotional"><span class="tag">Devotional</span><h3>हनुमान जी का दिव्य स्केच</h3><p>हनुमान जी का हाथ से बना विस्तृत रंगीन पेंसिल स्केच, पारंपरिक आभूषण, शांत दिव्य भाव, handmade paper texture, fine pencil shading।</p><button class="secondary use-prompt" data-prompt="हनुमान जी का हाथ से बना विस्तृत रंगीन पेंसिल स्केच, पारंपरिक आभूषण, शांत दिव्य भाव, handmade paper texture, fine pencil shading।">Use Prompt</button></article>
-    <article class="library-item" data-category="devotional"><span class="tag">Devotional</span><h3>राधा-कृष्ण की सुंदर पेंटिंग</h3><p>राधा और कृष्ण का सुंदर पारंपरिक भारतीय चित्र, वृंदावन का वातावरण, कोमल रंग, फूलों की सजावट और बारीक कलात्मक विवरण।</p><button class="secondary use-prompt" data-prompt="राधा और कृष्ण का सुंदर पारंपरिक भारतीय चित्र, वृंदावन का वातावरण, कोमल रंग, फूलों की सजावट और बारीक कलात्मक विवरण।">Use Prompt</button></article>
-    <article class="library-item" data-category="nature"><span class="tag">Nature</span><h3>चाँदनी रात का नदी किनारा</h3><p>चाँदनी रात में शांत नदी, पानी पर चाँद का प्रतिबिंब, किनारे पर पेड़ और हल्की धुंध, शांत cinematic दृश्य।</p><button class="secondary use-prompt" data-prompt="चाँदनी रात में शांत नदी, पानी पर चाँद का प्रतिबिंब, किनारे पर पेड़ और हल्की धुंध, शांत cinematic दृश्य।">Use Prompt</button></article>
-    <article class="library-item" data-category="nature"><span class="tag">Nature</span><h3>फूलों का सुंदर बगीचा</h3><p>रंग-बिरंगे फूलों से भरा बगीचा, तितलियाँ, सुबह की सुनहरी धूप, प्राकृतिक रंग और विस्तृत विवरण।</p><button class="secondary use-prompt" data-prompt="रंग-बिरंगे फूलों से भरा बगीचा, तितलियाँ, सुबह की सुनहरी धूप, प्राकृतिक रंग और विस्तृत विवरण।">Use Prompt</button></article>
-    <article class="library-item" data-category="sketch"><span class="tag">Sketch</span><h3>Vintage Ink Sketch</h3><p>black and white hand-drawn ink sketch, fine pen strokes, detailed cross-hatching, handmade paper texture, vintage illustration।</p><button class="secondary use-prompt" data-prompt="black and white hand-drawn ink sketch, fine pen strokes, detailed cross-hatching, handmade paper texture, vintage illustration।">Use Prompt</button></article>
-    <article class="library-item" data-category="sketch"><span class="tag">Sketch</span><h3>रफ हैंडमेड पेपर स्केच</h3><p>rough handmade pencil sketch, visible paper grain, loose expressive pencil lines, natural shading and authentic hand-drawn look।</p><button class="secondary use-prompt" data-prompt="rough handmade pencil sketch, visible paper grain, loose expressive pencil lines, natural shading and authentic hand-drawn look।">Use Prompt</button></article>
-    <article class="library-item" data-category="creative"><span class="tag">Creative</span><h3>जादुई Fantasy महल</h3><p>बादलों के ऊपर तैरता जादुई महल, चमकते सितारे, सुनहरी रोशनी और dreamy fantasy atmosphere।</p><button class="secondary use-prompt" data-prompt="बादलों के ऊपर तैरता जादुई महल, चमकते सितारे, सुनहरी रोशनी और dreamy fantasy atmosphere, highly detailed fantasy concept art।">Use Prompt</button></article>
-    <article class="library-item" data-category="creative"><span class="tag">Creative</span><h3>3D Cute Character</h3><p>एक प्यारा 3D animated character, expressive eyes, soft studio lighting, colorful background और polished render।</p><button class="secondary use-prompt" data-prompt="एक प्यारा 3D animated character, expressive eyes, soft studio lighting, colorful background और polished render, high quality 3D render।">Use Prompt</button></article>
-  </div>
-  <p class="hint" id="promptCount" aria-live="polite"></p>
-</section>
+  <script>
+    const promptBox = document.getElementById('prompt');
+    const ratioBox = document.getElementById('ratio');
+    const generateButton = document.getElementById('generate');
+    const statusBox = document.getElementById('status');
+    const resultBox = document.getElementById('result');
+    const downloadLink = document.getElementById('download');
 
-<section class="section" id="tutorials">
-  <h2 class="section-title">AI Art सीखें</h2>
-  <p class="section-subtitle">बेहतर AI तस्वीरें बनाने के लिए इन आसान बातों से शुरुआत करें।</p>
-  <div class="tutorial-grid">
-    <article class="feature"><div class="icon">✍️</div><h3>अच्छा Prompt कैसे लिखें?</h3><p>Subject, action, background, art style, lighting और details साफ-साफ लिखें।</p></article>
-    <article class="feature"><div class="icon">📱</div><h3>सही Image Ratio चुनें</h3><p>Reels के लिए 9:16, Instagram portrait के लिए 4:5, square पोस्ट के लिए 1:1 और YouTube के लिए 16:9 चुनें।</p></article>
-    <article class="feature"><div class="icon">🖼️</div><h3>Art Style चुनना सीखें</h3><p>Pencil Sketch, Watercolor, Realistic और Fantasy जैसे style को अपने विचार के अनुसार चुनें।</p></article>
-  </div>
-</section>
+    generateButton.addEventListener('click', async () => {
+      const prompt = promptBox.value.trim();
+      if (!prompt) {
+        statusBox.textContent = 'Pehle photo ka description likhiye.';
+        promptBox.focus();
+        return;
+      }
 
-<section class="section" id="prompts">
-  <h2 class="section-title">Prompt Ideas</h2>
-  <p class="section-subtitle">इन उदाहरणों में से कोई एक चुनें। यह Prompt Generator बॉक्स में भर जाएगा; आप इसे बदल भी सकते हैं।</p>
-  <div class="prompt-grid">
-    <article class="prompt-card"><h3>🌄 पहाड़ों में सूर्योदय</h3><p>सुबह की सुनहरी रोशनी में पहाड़ों के बीच शांत झील, हल्का कोहरा और प्राकृतिक सुंदरता।</p><button class="secondary use-prompt" data-prompt="सुबह की सुनहरी रोशनी में पहाड़ों के बीच शांत झील, हल्का कोहरा, पानी में पहाड़ों का प्रतिबिंब और प्राकृतिक सुंदरता।">Use this prompt</button></article>
-    <article class="prompt-card"><h3>🙏 भक्तिमय हनुमान जी</h3><p>हनुमान जी का सुंदर भक्तिमय चित्र, पारंपरिक भारतीय कला और बारीक विवरण।</p><button class="secondary use-prompt" data-prompt="हनुमान जी का सुंदर भक्तिमय चित्र, शांत और दिव्य भाव, पारंपरिक भारतीय कला, बारीक आभूषण और सुंदर पृष्ठभूमि।">Use this prompt</button></article>
-    <article class="prompt-card"><h3>🌸 फूलों का बगीचा</h3><p>रंग-बिरंगे फूल, तितलियाँ, मुलायम धूप और dreamy garden atmosphere।</p><button class="secondary use-prompt" data-prompt="रंग-बिरंगे फूलों से भरा सुंदर बगीचा, फूलों पर बैठी तितलियाँ, मुलायम सुबह की धूप और मनमोहक प्राकृतिक दृश्य।">Use this prompt</button></article>
-  </div>
-</section>
-<section class="section">
-  <h2 class="section-title">कैसे इस्तेमाल करें?</h2>
-  <p class="section-subtitle">तीन आसान चरणों में अपनी AI तस्वीर बनाएं।</p>
-  <div class="steps"><article class="step"><b>1. अपना विचार लिखें</b><p>आप कैसी तस्वीर चाहते हैं, उसका साफ विवरण Prompt बॉक्स में लिखें।</p></article><article class="step"><b>2. Style और Size चुनें</b><p>अपनी पसंद का Art Style और तस्वीर का अनुपात चुनें।</p></article><article class="step"><b>3. Generate और Download</b><p>Generate Image दबाएं। तस्वीर तैयार होने पर Download Photo चुनें।</p></article></div>
-</section>
-<section class="section" id="about"><h2 class="section-title">CreateAI.in के बारे में</h2><div class="info-panel">CreateAI.in एक AI creative tool है, जहाँ आप अपने लिखे हुए विचारों से AI तस्वीरें बनाने की कोशिश कर सकते हैं। यह वेबसाइट अभी शुरुआती चरण में है। AI सेवा की उपलब्धता और उपयोग की सीमा संबंधित सेवा प्रदाता तथा आपके अकाउंट की allowance पर निर्भर कर सकती है।</div></section>
-</main>
-<footer>CreateAI.in · Free AI Photo Generator · Art Gallery · Prompt Library · Tutorials</footer>
-<script>
+      generateButton.disabled = true;
+      generateButton.textContent = 'Generating...';
+      statusBox.textContent = 'Photo ban rahi hai. Kripya wait karein...';
+      resultBox.replaceChildren();
+      downloadLink.style.display = 'none';
 
-const menuDots=document.getElementById('menuDots');
-const quickMenu=document.getElementById('quickMenu');
-function closeQuickMenu(){
-  quickMenu.hidden=true;
-  menuDots.setAttribute('aria-expanded','false');
-}
-menuDots.addEventListener('click',()=>{
-  const opening=quickMenu.hidden;
-  quickMenu.hidden=!opening;
-  menuDots.setAttribute('aria-expanded',String(opening));
-});
-quickMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeQuickMenu));
-document.addEventListener('click',event=>{
-  if(!quickMenu.hidden&&!quickMenu.contains(event.target)&&!menuDots.contains(event.target)) closeQuickMenu();
-});
-document.addEventListener('keydown',event=>{
-  if(event.key==='Escape') closeQuickMenu();
-});
+      try {
+        const fullPrompt = `${prompt}. Composition aspect ratio ${ratioBox.value}. No captions, no written text, no logo, no watermark.`;
+        const imageElement = await puter.ai.txt2img(fullPrompt);
+        imageElement.style.maxWidth = '100%';
+        imageElement.style.height = 'auto';
+        imageElement.alt = 'AI generated photo';
+        resultBox.appendChild(imageElement);
 
-const promptSearch=document.getElementById('promptSearch');
-const promptCategory=document.getElementById('promptCategory');
-const promptItems=[...document.querySelectorAll('#promptLibrary .library-item')];
-const promptCount=document.getElementById('promptCount');
-function filterPromptLibrary(){
-  const query=(promptSearch.value||'').toLocaleLowerCase();
-  const category=promptCategory.value;
-  let shown=0;
-  promptItems.forEach(item=>{
-    const matchesText=item.textContent.toLocaleLowerCase().includes(query);
-    const matchesCategory=category==='all'||item.dataset.category===category;
-    const visible=matchesText&&matchesCategory;
-    item.hidden=!visible;
-    if(visible) shown++;
-  });
-  promptCount.textContent=shown+' prompts दिखाई दे रहे हैं।';
-}
-promptSearch.addEventListener('input',filterPromptLibrary);
-promptCategory.addEventListener('change',filterPromptLibrary);
-filterPromptLibrary();
-
-document.querySelectorAll('.use-prompt').forEach(button=>{button.addEventListener('click',()=>{const box=document.getElementById('prompt');box.value=button.dataset.prompt;document.getElementById('generator').scrollIntoView({behavior:'smooth'});box.focus();});});
-</script>
-<script src="https://js.puter.com/v2/"></script>
-<script>
-const promptBox=document.getElementById('prompt');
-const styleBox=document.getElementById('style');
-const ratioBox=document.getElementById('ratio');
-const generateButton=document.getElementById('generate');
-const statusBox=document.getElementById('status');
-const preview=document.getElementById('preview');
-const downloadLink=document.getElementById('downloadLink');
-const imageActions=document.getElementById('imageActions');
-const shareWhatsApp=document.getElementById('shareWhatsApp');
-const shareInstagram=document.getElementById('shareInstagram');
-const shareHint=document.getElementById('shareHint');
-let currentImageBlob=null;
-let currentImageFileName='createai-image.png';
-
-async function shareGeneratedImage(platform){
-  if(!currentImageBlob){
-    downloadLink.click();
-    if(platform==='WhatsApp'){
-      const message=encodeURIComponent('यह तस्वीर मैंने CreateAI.in पर बनाई है। डाउनलोड की गई तस्वीर WhatsApp चैट में जोड़कर भेजें। https://createai.in');
-      window.open('https://wa.me/?text='+message,'_blank','noopener');
-    }else{
-      window.open('https://www.instagram.com/','_blank','noopener');
-    }
-    shareHint.textContent='तस्वीर डाउनलोड करें, फिर '+platform+' में Gallery से चुनकर शेयर करें।';
-    return;
-  }
-  const file=new File([currentImageBlob],currentImageFileName,{type:currentImageBlob.type||'image/png'});
-  if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
-    try{
-      await navigator.share({
-        files:[file],
-        title:'CreateAI.in की AI तस्वीर',
-        text:'यह तस्वीर मैंने CreateAI.in से बनाई है।'
-      });
-      shareHint.textContent='शेयर मेन्यू खुल गया है। अब '+platform+' चुनें।';
-      return;
-    }catch(error){
-      if(error && error.name==='AbortError') return;
-    }
-  }
-  const imageUrl=URL.createObjectURL(currentImageBlob);
-  const tempLink=document.createElement('a');
-  tempLink.href=imageUrl;
-  tempLink.download=currentImageFileName;
-  document.body.appendChild(tempLink);
-  tempLink.click();
-  tempLink.remove();
-  setTimeout(()=>URL.revokeObjectURL(imageUrl),60000);
-  if(platform==='WhatsApp'){
-    const message=encodeURIComponent('यह AI तस्वीर मैंने CreateAI.in पर बनाई है। तस्वीर डाउनलोड हो गई है—WhatsApp चैट में इसे फोटो के रूप में जोड़कर भेजें। https://createai.in');
-    window.open('https://wa.me/?text='+message,'_blank','noopener');
-    shareHint.textContent='तस्वीर डाउनलोड हो गई है। WhatsApp में 📎 दबाकर Gallery से तस्वीर चुनें।';
-  }else{
-    shareHint.textContent='तस्वीर डाउनलोड हो गई है। Instagram खोलें और पोस्ट या स्टोरी में इसे Gallery से चुनें।';
-    window.open('https://www.instagram.com/','_blank','noopener');
-  }
-}
-
-shareWhatsApp.addEventListener('click',()=>shareGeneratedImage('WhatsApp'));
-shareInstagram.addEventListener('click',()=>shareGeneratedImage('Instagram'));
-
-generateButton.addEventListener('click', async()=>{
-  const prompt=promptBox.value.trim();
-  if(!prompt){statusBox.textContent='पहले अपनी फोटो का विवरण लिखिए।';promptBox.focus();return;}
-  if(!window.puter || !puter.ai || !puter.ai.txt2img){
-    statusBox.textContent='AI सेवा अभी लोड नहीं हुई। इंटरनेट जाँचकर पेज दोबारा खोलें।';return;
-  }
-  generateButton.disabled=true;
-  generateButton.textContent='⏳ फोटो बन रही है...';
-  statusBox.textContent='AI आपकी तस्वीर तैयार कर रहा है। इसमें थोड़ा समय लग सकता है।';
-  imageActions.style.display='none';
-  currentImageBlob=null;
-  try{
-    const selectedRatio=ratioBox.value;
-    const [ratioWidth,ratioHeight]=selectedRatio.split(':').map(Number);
-    const framing=selectedRatio==='9:16'?'vertical portrait framing, tall full-height composition':selectedRatio==='4:5'?'portrait framing':selectedRatio==='16:9'?'wide landscape framing':'square framing';
-    const fullPrompt=prompt+', '+styleBox.value+', '+framing+', composition designed specifically for '+selectedRatio+' aspect ratio, high quality, no watermark';
-    // Pass the aspect ratio to Puter itself; prompt text alone does not guarantee output dimensions.
-    const result=await puter.ai.txt2img(fullPrompt,{ratio:{w:ratioWidth,h:ratioHeight}});
-    preview.innerHTML='';
-    result.alt='CreateAI.in generated image';
-    result.style.maxWidth='100%';
-    result.style.maxHeight='620px';
-    result.style.objectFit='contain';
-    result.style.borderRadius='10px';
-    preview.appendChild(result);
-    try{
-      const response=await fetch(result.src);
-      currentImageBlob=await response.blob();
-      const extension=(currentImageBlob.type||'image/png').includes('jpeg')?'jpg':'png';
-      currentImageFileName='createai-image-'+Date.now()+'.'+extension;
-      const objectUrl=URL.createObjectURL(currentImageBlob);
-      downloadLink.href=objectUrl;
-      downloadLink.download=currentImageFileName;
-    }catch(fetchError){
-      currentImageBlob=null;
-      downloadLink.href=result.src;
-      downloadLink.target='_blank';
-      downloadLink.download='createai-image.png';
-    }
-    imageActions.style.display='flex';
-    statusBox.textContent='तस्वीर तैयार है! अब Download, WhatsApp या Instagram चुनें।';
-  }catch(error){
-    console.error(error);
-    statusBox.textContent='फोटो नहीं बन पाई। दोबारा कोशिश करें या Puter अकाउंट/usage allowance जाँचें।';
-  }finally{
-    generateButton.disabled=false;
-    generateButton.textContent='✨ Generate Image';
-  }
-});
-</script>
+        const source = imageElement.currentSrc || imageElement.src;
+        if (source) {
+          downloadLink.href = source;
+          downloadLink.style.display = 'inline-block';
+        }
+        statusBox.textContent = 'Photo ready hai!';
+      } catch (error) {
+        console.error(error);
+        statusBox.textContent = 'Photo nahi ban payi. Internet check karein, phir dobara try karein. Agar sign-in ya permission ka message aaye to use complete karein.';
+      } finally {
+        generateButton.disabled = false;
+        generateButton.textContent = 'Generate Photo';
+      }
+    });
+  </script>
 </body>
 </html>
